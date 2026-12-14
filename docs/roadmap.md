@@ -73,7 +73,8 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 
 ## Phase 7: Launch
 
-- [ ] Vercel project (club-owned team), production domain
+- [x] Vercel project created and deployed (2026-12-14): https://aksara-online.vercel.app, region `sin1`, deploys on push via GitHub Actions (Vercel CLI + token; the Git integration cannot connect across accounts)
+- [ ] Move the Vercel project to a club-owned team; production domain
 - [ ] Import historical data from the Google Sheets (if wanted)
 - [ ] QR codes printed and placed
 - [ ] First handover rehearsal: a club member who did not build the system runs the yearly checklist alone

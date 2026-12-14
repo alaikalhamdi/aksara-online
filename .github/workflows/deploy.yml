@@ -1,0 +1,42 @@
+# Deploys to Vercel production on every push to main.
+#
+# Why not Vercel's own GitHub integration: the Vercel account (alaikalyuan) and the
+# GitHub repo owner (alaikalhamdi) are different accounts, so Vercel cannot connect
+# to the repo. Instead this workflow runs the Vercel CLI with a token.
+#
+# Needs one repository secret: VERCEL_TOKEN (create it at vercel.com/account/tokens
+# while signed in to the Vercel account that owns the project). See docs/setup.md.
+# The org/project ids below are not secret.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button in the Actions tab, for a manual redeploy
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  VERCEL_ORG_ID: team_A2ftw7oDDogM0LrJ0fPtfj72
+  VERCEL_PROJECT_ID: prj_7kq2UUke6dQnZlQinRIyzQMKH3Rc
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # The build runs on Vercel (same as `npx vercel deploy --prod` locally),
+      # using the environment variables stored in the Vercel project.
+      - name: Deploy to Vercel
+        run: npx --yes vercel@50.4.6 deploy --prod --yes --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
