@@ -48,17 +48,15 @@ npm run roster -- "path/to/roster.csv" --apply
 
 Production: https://aksara-online.vercel.app (Vercel project `aksara-online`, team "Alaikal's projects", Hobby plan). The function region is pinned to Singapore (`sin1`, next to the database) in [vercel.json](../vercel.json).
 
-**How deploys work.** Vercel's own GitHub integration is *not* used: the Vercel account and the GitHub repo owner are different accounts, so Vercel cannot connect to the repo. Instead, [.github/workflows/deploy.yml](../.github/workflows/deploy.yml) runs the Vercel CLI on every push to `main`; the build runs on Vercel with the environment variables stored in the Vercel project. Results show in the repo's **Actions** tab (✓ / ✗ per commit). To redeploy without a new commit: Actions → Deploy → Run workflow.
+**How deploys work.** The GitHub repo (`alaikalyuan/aksara-online`, public) is connected to the Vercel project through Vercel's GitHub integration. Every push to `main` deploys production; pushes to other branches and pull requests get preview URLs (previews require signing in to Vercel). Build status shows on each commit in GitHub and in the Vercel dashboard.
+
+The repo and the Vercel project must belong to the same person (or, later, the same club-owned account): Vercel's Hobby plan only connects repos the Vercel account's GitHub user can install its app on. Other people push as repo collaborators.
 
 **One-time setup** (already done for the current project):
 
-1. Sign in to the Vercel CLI: `npx vercel login`, as the account that owns the project.
-2. Link the folder: `npx vercel link --project aksara-online`. It also tries to connect the GitHub repo and fails; that is expected.
-3. Add the three variables above for Production and Preview (Vercel dashboard → Project → Settings → Environment Variables, or `npx vercel env add NAME production`). Mark `SUPABASE_SECRET_KEY` as sensitive.
-4. Create a token at https://vercel.com/account/tokens (signed in to the same Vercel account) and save it in GitHub: repo → Settings → Secrets and variables → Actions → New repository secret, name `VERCEL_TOKEN`.
-5. If the Vercel project is ever recreated or moved to another team, update `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` in the workflow (`.vercel/project.json` after `vercel link` has both).
-
-**If deploys start failing with an auth error,** the token expired or was revoked: create a new one (step 4) and replace the secret.
+1. Create the Vercel project from the repo (vercel.com/new), or connect an existing project: Project → Settings → Git → Connect Git Repository.
+2. Add the three variables above for Production and Preview (Project → Settings → Environment Variables). Mark `SUPABASE_SECRET_KEY` as sensitive.
+3. The region comes from `vercel.json`; no setting needed.
 
 **Manual deploy from a computer** (fallback): `npx vercel deploy --prod`. This uploads the folder *as it is*, including uncommitted changes, so commit first.
 

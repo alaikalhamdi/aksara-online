@@ -73,13 +73,15 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 
 ## Phase 7: Launch
 
-- [x] Vercel project created and deployed (2026-12-14): https://aksara-online.vercel.app, region `sin1`, deploys on push via GitHub Actions (Vercel CLI + token; the Git integration cannot connect across accounts)
+- [x] Vercel project created and deployed (2026-12-14): https://aksara-online.vercel.app, region `sin1`, deploys on push through Vercel's GitHub integration. Repo moved to `alaikalyuan/aksara-online` (public) so the repo and Vercel share one account
 - [ ] Move the Vercel project to a club-owned team; production domain
 - [ ] Import historical data from the Google Sheets (if wanted)
 - [ ] QR codes printed and placed
 - [ ] First handover rehearsal: a club member who did not build the system runs the yearly checklist alone
 
 ## Decisions
+
+- **2026-12-14: Repo public, owned by the same account as Vercel.** The original owner account cannot run GitHub Actions (billing lock), and Vercel's Hobby plan only connects repos of its own account, so the repo moved to `alaikalyuan/aksara-online` and deploys through Vercel's GitHub integration. The full history was checked for keys and personal data before making it public. Long-term: move both to a club-owned account.
 
 - **2026-12-14: Residents identify by name.** On the first visit a resident searches their name (min. 3 letters, max. 6 results showing name, kampus, angkatan) and taps it; an httpOnly cookie remembers the resident on that phone for ~1 semester. Later visits: tick purpose, submit. Anyone could still pick another person's name, as before; the QR is inside the library and petugas can see the day's visitors.
 - **2026-12-14: The legacy 5-digit UID is dropped.** 49 residents had none and 12 numbers were shared. Identity is name + angkatan + kampus; rows have an internal uuid.
