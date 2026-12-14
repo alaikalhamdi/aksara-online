@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+ * Base styles: system fonts (no web-font download), readable sizes,
+ * visible focus, tap-friendly controls. Keep this file small.
+ * Everything sits in @layer base so Tailwind utilities can override it.
+ */
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #171717;
+    background: #ffffff;
+  }
+
+  a {
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* 16px minimum on inputs prevents iOS Safari from zooming on focus. */
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    font-size: max(1rem, 16px);
+  }
+
+  /* Minimum 44px tap target for interactive controls. */
+  button,
+  input:not([type="checkbox"], [type="radio"]),
+  select {
+    min-height: 44px;
+  }
+
+  :focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 50;
+    background: #ffffff;
+    padding: 0.5rem 0.75rem;
+  }
+}

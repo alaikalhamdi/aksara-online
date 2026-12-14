@@ -1,0 +1,59 @@
+# Architecture
+
+## Overview
+
+```
+Phone (QR scan) ──► Vercel (Next.js 16) ──► Supabase (Postgres + Auth)
+                     Server Components         RLS on every table
+                     Server Actions            migrations in supabase/migrations
+```
+
+The browser talks to Next.js; Next.js talks to Supabase. Pages render on the server and send HTML first, so a form is usable as soon as the HTML arrives, even on a slow connection.
+
+## Rendering: Cache Components
+
+`cacheComponents: true` is on (Next.js 16 default for new apps).
+
+- Everything that does not depend on the request is **prerendered into a static shell** and served from Vercel's edge cache.
+- Anything that reads the request (`cookies()`, `headers()`, `searchParams`) or uncached data must be inside `<Suspense>`; it **streams in** after the shell. Outside a boundary this is a build error.
+- Data that is the same for everyone (e.g. published news) uses `'use cache'` with `cacheTag`, and is revalidated when it changes (`revalidateTag` / `updateTag` in the Server Action that writes it).
+
+Read `node_modules/next/dist/docs/app/getting-started/caching.md` and `.../guides/authentication-with-cache-components.md` before building auth-dependent pages.
+
+## Forms: Server Actions + progressive enhancement
+
+Attendance and logbook forms are plain `<form action={serverAction}>`:
+
+1. Works before JavaScript loads; JS only improves it (pending state, inline errors via `useActionState`).
+2. Validation happens in the Server Action. HTML attributes (`required`, `inputmode`, `pattern`, `autocomplete`) give fast client feedback for free.
+3. The action writes to Supabase and returns a result the page shows, with the status region marked `role="status"` / `aria-live`.
+
+## Supabase clients (`src/lib/supabase/`)
+
+| File | Key | RLS | Where |
+| --- | --- | --- | --- |
+| `server.ts` | publishable + visitor's session cookie | applies | Server Components, Server Actions, Route Handlers |
+| `client.ts` | publishable | applies | Client Components (avoid unless needed) |
+| `admin.ts` | secret | **bypassed** | Server Actions / Route Handlers only, after validating input |
+
+Env vars are read lazily (`src/lib/env.ts`), so `next build` does not need them.
+
+### Why an admin client exists
+
+If residents are identified by a roster lookup instead of logging in (see the open decision in [roadmap.md](roadmap.md)), anonymous visitors must never be able to read the roster or other people's attendance. The Server Action uses the admin client to check the roster and insert the record, while RLS denies anonymous access entirely. The secret key never reaches the browser.
+
+### Sessions and Proxy
+
+There is no `src/proxy.ts` yet. Once Supabase Auth is used for club members, add a Proxy that refreshes the session cookie on each request (Supabase's SSR pattern), limited by `matcher` to the routes that need auth so QR form pages stay fast.
+
+## Database
+
+- Schema lives in `supabase/migrations/` as SQL, applied with the Supabase CLI. The dashboard is for viewing, not for schema changes.
+- Every table: `enable row level security`, with explicit policies. Attendance and lending data has no anonymous read policy.
+- Timestamps are `timestamptz`, stored in UTC; display in `Asia/Jakarta` (adjust if the dorm is elsewhere).
+
+## Hosting
+
+- Vercel, connected to the Git repository: preview deploys per branch, production from `main`.
+- Env vars set in Vercel project settings (see [setup.md](setup.md)).
+- Pick the Vercel function region closest to the Supabase project region to keep round trips short.
