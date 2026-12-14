@@ -48,6 +48,7 @@ The app builds and the placeholder pages run without `.env.local`. Anything that
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generate route types, then `tsc --noEmit` |
 | `npm run check` | lint + typecheck + build; run before every commit |
+| `npm run roster -- "<roster.csv>" [--add] [--apply]` | Sync the resident roster (dry run without `--apply`); see [docs/formats.md](docs/formats.md) |
 
 ## Documentation
 
@@ -55,6 +56,9 @@ The app builds and the placeholder pages run without `.env.local`. Anything that
 - [docs/architecture.md](docs/architecture.md): how the app is put together and why
 - [docs/conventions.md](docs/conventions.md): coding, UI, accessibility and performance rules
 - [docs/setup.md](docs/setup.md): Supabase, Vercel and local environment setup
+- [docs/formats.md](docs/formats.md): old form / sheet formats and how they map to the database
+- [docs/admin.md](docs/admin.md): how the club runs the system without its builders
+- [docs/to-confirm.md](docs/to-confirm.md): open questions for the club and pengasuh (Bahasa Indonesia)
 - [CLAUDE.md](CLAUDE.md): instructions for AI coding agents working in this repo
 
 ## Project structure
@@ -65,8 +69,12 @@ src/
   components/          shared UI components
   lib/
     env.ts             lazy environment variable access
+    roster.ts          roster CSV parsing + yearly sync planning (shared with scripts/)
+    people.ts          name search / lookup of residents and staff
     supabase/          Supabase clients: server, client (browser), admin (secret key)
+scripts/               Node scripts (roster sync)
 supabase/
+  config.jsonc         local Supabase stack config
   migrations/          SQL migrations (schema + RLS policies), committed to git
 docs/                  project documentation
 ```

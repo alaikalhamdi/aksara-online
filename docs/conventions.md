@@ -3,7 +3,7 @@
 ## Language
 
 - UI text: Bahasa Indonesia.
-- Code, identifiers, comments, commit messages, docs: English.
+- Code, identifiers, comments, commit messages, docs: English. Exception: docs meant for the club or the pengasuh (e.g. `docs/to-confirm.md`) are in Bahasa Indonesia.
 - Route segments use the Indonesian feature names residents already know (`/berita`, `/absen`, `/logbook`).
 
 ## Code

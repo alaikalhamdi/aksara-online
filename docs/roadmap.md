@@ -1,6 +1,6 @@
 # Roadmap
 
-Each phase ends with something usable. Schema and form fields for Phases 2 to 4 wait until the current Google Forms / Sheets formats are shared; this file does not guess them.
+Each phase ends with something usable. Schema and form fields for the petugas form and the logbook wait until their current Google Forms / Sheets formats are shared; this file does not guess them.
 
 ## Phase 0: Foundation ✅
 
@@ -9,58 +9,96 @@ Each phase ends with something usable. Schema and form fields for Phases 2 to 4 
 - [x] Base layout: `lang="id"`, system fonts, skip link, focus styles, tap-target and iOS zoom rules
 - [x] Placeholder routes: `/berita`, `/absen`, `/absen/petugas`, `/logbook`
 - [x] README, CLAUDE.md, docs
-- [x] Git repository initialized (first commit pending)
+- [x] Git repository, pushed to GitHub (private)
 
 ## Phase 1: Access model and data foundation
 
-- [ ] Decide the open questions below (access model first)
-- [ ] Receive current form + logbook formats; add them to `docs/formats.md`
-- [ ] Create the Supabase project and link Vercel ([setup.md](setup.md))
-- [ ] First migration: roster of registered residents, club members, roles; RLS policies
-- [ ] Sign-in for club members / admins (if chosen), plus `src/proxy.ts` to refresh sessions
+- [x] Access model for residents decided: name search + remembered phone (see Decisions)
+- [x] Visitor form + roster formats recorded in [formats.md](formats.md)
+- [x] Hosted Supabase project created (`aksara-online`, Singapore)
+- [x] Full schema written as 4 migrations: people + visits, club members + admin log, shifts + photos, loans
+- [x] Migrations reviewed and applied to the hosted project (2026-12-14); public key verified to have no access; server key granted access (migration 5)
+- [ ] Google sign-in enabled in Supabase Auth; first pengurus inserted
+- [x] Roster sync script (yearly sync, mid-year add, dry-run report, safety stops)
+- [x] Roster imported into the hosted project (2026-12-14, 449 residents)
+- [x] Petugas form + logbook formats; add them to [formats.md](formats.md)
 - [ ] Generate database types (`supabase gen types`) into `src/lib/supabase/database.types.ts`
 
 ## Phase 2: Absensi pengunjung (`/absen`)
 
-- [ ] Attendance table + migration
-- [ ] Form as a Server Action; works without JS; one screen on a phone
-- [ ] Clear success / error states, announced to screen readers
+- [x] `visits` table + migration
+- [x] Name search (GET form) → pick name (Server Action, sets cookie) → tick purposes → submit; works without JS
+- [x] Arrival time set by the server; re-scans within 10 minutes don't double-count
+- [x] Success / error states announced to screen readers
+- [x] Tested end to end against the hosted project (2026-12-14), at phone width and without JS: search, pick, validation, record, 10-minute duplicate, Ganti nama, not found, moved-out resident. Ticked purposes are kept after a validation error
+- [ ] Rate limiting on name search (if abuse shows up)
 - [ ] Printable QR code pointing at the production URL
 - [ ] Test on a real low-end Android phone over mobile data
 
-## Phase 3: Absensi petugas (`/absen/petugas`)
+## Phase 3: Pengurus (club-run administration) and handover
 
-- [ ] Shift attendance table + migration
-- [ ] Form, same approach as Phase 2
-- [ ] View of who is on duty / shift history for club admins
+Goal: each new generation of Aksara Garuda can run the system from the website alone, without help from previous members and without touching code, the terminal or the Supabase dashboard. See [admin.md](admin.md) for the full proposal.
 
-## Phase 4: Logbook peminjaman (`/logbook`)
+- [ ] Accounts owned by the club, not a person: GitHub organization, Supabase organization and Vercel team under a club-owned Google account; at least 2 current pengurus as owners
+- [ ] `club_members` table (resident, role `anggota` / `pengurus`, period) + sign-in for club members (Supabase Auth) + `src/proxy.ts` session refresh on `/admin` only
+- [ ] `/admin` home: what needs attention (roster out of date, open loans, pengurus count)
+- [ ] Roster page: upload the yearly CSV in the browser → preview (new / staying / moving out / possible typos) → confirm. Same logic as `npm run roster`
+- [ ] Residents page: search, mark moved out / re-admit, toggle "keeps access"
+- [ ] People page: add / edit staff (pegawai)
+- [ ] Club members page: add from people, set role and nickname, end membership (members keep access automatically)
+- [ ] Shift schedule page: edit the weekly grid per semester
+- [ ] Visits page: today / date range, CSV export
+- [ ] "Serah terima" (handover) page: a yearly checklist inside the app, with links to each step
+- [ ] Guard rails: cannot remove the last pengurus, cannot remove yourself if you are the last one; every admin change logged (`admin_log`)
+- [ ] Short help text on every admin page, in Bahasa Indonesia
+
+## Phase 4: Absensi petugas (`/absen/petugas`)
+
+- [ ] Shift attendance table + migration (fields from the current form)
+- [ ] Form, same approach as Phase 2, for signed-in club members
+- [ ] Who is on duty / shift history in `/admin`
+
+## Phase 5: Logbook peminjaman (`/logbook`)
 
 - [ ] Loans table + migration (fields from the current logbook format)
 - [ ] Record a loan, record a return
 - [ ] List of open loans, overdue loans highlighted
 - [ ] Decide whether a book catalogue table is needed or free-text titles are enough
 
-## Phase 5: Berita (`/berita`)
+## Phase 6: Berita (`/berita`)
 
 - [ ] Posts table + migration
-- [ ] Public / resident list and detail pages, cached (`use cache`) and revalidated on publish
-- [ ] Simple create / edit form for admins
+- [ ] List and detail pages, cached (`use cache`) and revalidated on publish
+- [ ] Create / edit form in `/admin`
 
-## Phase 6: Migration and launch
+## Phase 7: Launch
 
-- [ ] CSV export of attendance and loans (keeps the spreadsheet workflow possible)
-- [ ] Import historical data from the Google Sheets
-- [ ] Production deploy, QR codes printed and placed
-- [ ] Handover notes for the next club generation
+- [ ] Vercel project (club-owned team), production domain
+- [ ] Import historical data from the Google Sheets (if wanted)
+- [ ] QR codes printed and placed
+- [ ] First handover rehearsal: a club member who did not build the system runs the yearly checklist alone
+
+## Decisions
+
+- **2026-12-14: Residents identify by name.** On the first visit a resident searches their name (min. 3 letters, max. 6 results showing name, kampus, angkatan) and taps it; an httpOnly cookie remembers the resident on that phone for ~1 semester. Later visits: tick purpose, submit. Anyone could still pick another person's name, as before; the QR is inside the library and petugas can see the day's visitors.
+- **2026-12-14: The legacy 5-digit UID is dropped.** 49 residents had none and 12 numbers were shared. Identity is name + angkatan + kampus; rows have an internal uuid.
+- **2026-12-14: Yearly turnover via roster sync.** The yearly roster CSV is the list of current residents. People missing from it are marked moved out (never deleted). Moved-out residents lose access, except ex club members (`keeps_access`).
+- **2026-12-14: No check-out time** on visitor attendance.
+- **2026-12-14: Staff and mentors (pegawai) can borrow books** alongside residents. They are added by pengurus (not by the roster sync) and found by name like residents.
+- **2026-12-14: Staff (pegawai) can only borrow.** They do not check in at `/absen` and are not shown in its name search.
+- **2026-12-14: No hard limits on the shift schedule.** Several people per shift; "1 shift per person" is a guideline only.
+- **2026-12-14: Loans record the petugas** who lent (`lent_by`) and received (`received_by`) each book, automatically.
+- **2026-12-14: Fresh start.** The old logbook and attendance sheets stay as archives; nothing is imported.
+- **2026-12-14: Book categories come from the Dewey call number** (first digit); titles are typed. No book catalogue for now.
+- **2026-12-14: Shift proof photos go to Supabase Storage** (private bucket, compressed on the phone).
+- **2026-12-14: The system must be run by the club without its builders.** Admin tasks live in the website (`/admin`), and accounts belong to the club (Phase 3).
 
 ## Open decisions
 
-1. **How are residents identified on the QR forms?** This shapes the whole schema. Options:
-   - **Roster lookup (recommended):** residents type an ID (e.g. NIM or room number); the server checks it against a `residents` table that is never readable by the public. No login, fastest on a phone. Risk: someone could enter another resident's ID; acceptable for attendance, and the QR sits inside the library.
-   - **Per-resident login** (Supabase Auth, magic link or password): strongest identity, but adds friction to every first visit and needs every resident's email.
-   - **Shared code** shown in the library: simplest, but identifies no one.
-2. **Club members / functionaries:** same roster approach with a role flag, or a real login? Logbook and news editing should require a login either way (recommended: Supabase Auth for club members only).
-3. **Is Berita readable without being a resident?** Public is simpler and cacheable; residents-only needs the access model from (1).
-4. **Who maintains the resident roster**, and how often (each semester)? Import from a spreadsheet is likely.
-5. **Data retention:** how long attendance and lending records are kept.
+The full checklist for the club and the pengasuh, in Bahasa Indonesia, is in [to-confirm.md](to-confirm.md).
+
+1. **Club member sign-in (club is discussing):** sign-in method (recommended: Google) and how an account is linked to a member: an invite link sent by a pengurus (recommended: no typing, no wrong-account problems) or an email entered in advance by a pengurus. Schema impact is limited to `club_members`.
+2. **Is Berita readable without being a resident?** Public is simpler and cacheable.
+3. **Data retention:** how long attendance and lending records are kept, when moved-out residents' data is removed, and how long shift photos are kept.
+4. **Borrowing limit:** maximum books out per person; can someone with an overdue book borrow more? (Club to confirm.)
+5. **Late returns:** any consequence or reminder? (Club to confirm.)

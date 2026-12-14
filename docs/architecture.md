@@ -40,7 +40,15 @@ Env vars are read lazily (`src/lib/env.ts`), so `next build` does not need them.
 
 ### Why an admin client exists
 
-If residents are identified by a roster lookup instead of logging in (see the open decision in [roadmap.md](roadmap.md)), anonymous visitors must never be able to read the roster or other people's attendance. The Server Action uses the admin client to check the roster and insert the record, while RLS denies anonymous access entirely. The secret key never reaches the browser.
+Residents never sign in: they pick their name, and a cookie remembers them. Anonymous visitors must never be able to read the list of people or anyone's attendance, so every table has RLS on with no policies. Server code decides who may do what (the visitor cookie for /absen, the signed-in club member for everything else) and then uses the admin client. The secret key never reaches the browser.
+
+### Club member sign-in
+
+Club members sign in with Supabase Auth; the signed-in account is stored as `club_members.user_id`. Not decided yet (club is discussing): the sign-in method (Google or other) and how an account gets linked to a member, either an invite link a pengurus sends, or an email the pengurus enters in advance. Either needs only a small extra migration on `club_members`. The very first pengurus is set up once by hand, after which pengurus add everyone else in `/admin`.
+
+### Photo uploads
+
+Server Actions accept at most 1 MB and Vercel functions about 4.5 MB, so shift photos never pass through them. The page compresses each photo in the browser (~300 KB), asks the server for a one-time signed upload URL per file, uploads straight to the private `shift-photos` bucket, then submits the check-in with the file paths. This page needs JavaScript; members use their own phones.
 
 ### Sessions and Proxy
 
@@ -48,8 +56,8 @@ There is no `src/proxy.ts` yet. Once Supabase Auth is used for club members, add
 
 ## Database
 
-- Schema lives in `supabase/migrations/` as SQL, applied with the Supabase CLI. The dashboard is for viewing, not for schema changes.
-- Every table: `enable row level security`, with explicit policies. Attendance and lending data has no anonymous read policy.
+- Schema lives in `supabase/migrations/` as SQL, applied with the Supabase connector or CLI after the user has reviewed it. The dashboard is for viewing, not for schema changes.
+- Every table: `enable row level security` with no policies, and `revoke all ... from anon, authenticated`. Access control lives in server code. Also `grant select, insert, update, delete ... to service_role` (and `usage, select` on its sequences): this project does not grant service_role access to new tables automatically, so without it the server gets "permission denied".
 - Timestamps are `timestamptz`, stored in UTC; display in `Asia/Jakarta` (adjust if the dorm is elsewhere).
 
 ## Hosting

@@ -7,7 +7,24 @@
 3. Fill in the values from the Supabase project (below).
 4. `npm run dev` and open http://localhost:3000. To test on a phone on the same Wi-Fi, open `http://<your-computer-ip>:3000`.
 
-## Supabase
+## Local database (recommended for development)
+
+Needs Docker Desktop running. The first start downloads the Supabase images (a few GB).
+
+```bash
+npx supabase start      # starts Postgres, API, Studio; applies supabase/migrations
+npx supabase status -o env   # prints the local URL and keys
+```
+
+Put the local `API_URL`, `PUBLISHABLE_KEY` and `SECRET_KEY` values into `.env.local` as `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY`, then import the roster:
+
+```bash
+npm run roster -- "path/to/roster.csv" --apply
+```
+
+`npx supabase db reset` wipes the local database and re-applies all migrations. `npx supabase stop` shuts it down. Local Studio (table viewer) runs at http://localhost:54323.
+
+## Hosted Supabase
 
 1. Create a project at https://supabase.com/dashboard. Choose the region closest to the dorm (e.g. Singapore, `ap-southeast-1`, for Indonesia).
 2. In the project dashboard, open the API keys settings and copy the **Project URL**, the **publishable** key and a **secret** key into `.env.local`. (If the dashboard shows the older `anon` / `service_role` keys instead, they fill the same two roles.)
