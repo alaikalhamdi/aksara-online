@@ -22,7 +22,7 @@ Library hub for Perpustakaan Aksara Garuda (Asrama Mahasiswa Nusantara). Registe
 
 1. Speed and performance: small JS, Server Components by default, no client libraries without a clear need.
 2. Responsiveness: phone first. Forms are opened by scanning a QR code.
-3. Simplicity: plain UI, few dependencies, no UI kit, no web fonts, no animation libraries.
+3. Simplicity: plain UI, few dependencies, no UI kit, no web fonts, no animation libraries. Visual direction (colors, buttons instead of text links, layout) is in [DESIGN.md](DESIGN.md).
 4. Accessibility: semantic HTML, labels on every input, visible focus, 44px tap targets, WCAG AA contrast.
 
 ## Rules

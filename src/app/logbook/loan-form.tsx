@@ -33,7 +33,7 @@ export function LoanForm({
       {state.status === "ok" && (
         <div
           role="status"
-          className="space-y-1 rounded border-2 border-green-700 bg-green-50 p-4 text-green-900"
+          className="space-y-1 rounded-lg border-2 border-ok-line bg-ok-bg p-4 text-ok"
         >
           <p className="font-semibold">Peminjaman tercatat.</p>
           <p>
@@ -105,13 +105,13 @@ function LoanFormFields({
           autoComplete="off"
           placeholder="813/Abc/L-1"
           aria-describedby="call_number_hint"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
-        <p id="call_number_hint" className="mt-1 text-sm text-neutral-700">
+        <p id="call_number_hint" className="mt-1 text-sm text-ink-muted">
           {detectedCategory ? (
             <>
               Kategori:{" "}
-              <strong className="font-semibold text-neutral-900">
+              <strong className="font-semibold text-ink">
                 {detectedCategory}
               </strong>
             </>
@@ -133,7 +133,7 @@ function LoanFormFields({
           required
           maxLength={TITLE_MAX_LENGTH}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -148,13 +148,13 @@ function LoanFormFields({
           defaultValue={initialNote}
           maxLength={NOTE_MAX_LENGTH}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
-      <p className="text-sm text-neutral-700">
+      <p className="text-sm text-ink-muted">
         Jatuh tempo otomatis:{" "}
-        <strong className="font-semibold text-neutral-900">
+        <strong className="font-semibold text-ink">
           {defaultDueLabel}
         </strong>{" "}
         ({LOAN_DAYS} hari)
@@ -163,7 +163,7 @@ function LoanFormFields({
       {errorMessage && (
         <p
           role="alert"
-          className="rounded border-2 border-red-700 bg-red-50 p-3 text-red-900"
+          className="rounded-lg border-2 border-err-line bg-err-bg p-3 text-err"
         >
           {errorMessage}
         </p>
@@ -172,7 +172,7 @@ function LoanFormFields({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded bg-blue-700 px-4 font-semibold text-white disabled:opacity-60"
+        className="w-full btn-primary"
       >
         {pending ? "Menyimpan…" : "Catat peminjaman"}
       </button>

@@ -36,19 +36,19 @@ export function AdminNav({
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded border border-neutral-300 p-4">
+      <div className="card mb-4 flex flex-wrap items-center justify-between gap-2 p-4">
         <div className="min-w-0">
           <p className="text-lg">
             Halo, <strong>{greeting}</strong>!
           </p>
-          <p className="truncate text-sm text-neutral-700">
+          <p className="truncate text-sm text-ink-muted">
             {pengurus.fullName} · {pengurus.email}
           </p>
         </div>
         <form action={signOutAdmin}>
           <button
             type="submit"
-            className="rounded border border-neutral-400 px-3 text-sm font-semibold text-neutral-800"
+            className="btn-quiet btn-sm"
           >
             Keluar
           </button>
@@ -65,8 +65,8 @@ export function AdminNav({
               aria-current={isActive ? "page" : undefined}
               className={
                 isActive
-                  ? "inline-flex min-h-11 items-center rounded border border-blue-700 bg-blue-700 px-3 text-sm font-semibold text-white no-underline"
-                  : "inline-flex min-h-11 items-center rounded border border-neutral-300 bg-white px-3 text-sm font-semibold text-neutral-900 no-underline hover:border-blue-700"
+                  ? "btn-primary btn-sm"
+                  : "btn-secondary btn-sm"
               }
             >
               {item.label}

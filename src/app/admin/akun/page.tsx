@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Akun Pengurus" };
 export default function Page() {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Akun Pengurus</h1>
+      <h1 className="page-title">Akun Pengurus</h1>
       <Suspense fallback={<p>Memuat…</p>}>
         <AccountContent />
       </Suspense>
@@ -27,7 +27,7 @@ async function AccountContent() {
       <div className="space-y-6">
         <section
           aria-labelledby="heading-profil"
-          className="rounded border border-neutral-300 p-4"
+          className="card p-4"
         >
           <h2 id="heading-profil" className="mb-2 text-lg font-semibold">
             Detail akun
@@ -49,9 +49,8 @@ async function AccountContent() {
           <h2 id="heading-sandi" className="text-lg font-semibold">
             Ganti kata sandi
           </h2>
-          <p className="text-sm text-neutral-700">
-            Jika baru menerima kata sandi sementara saat serah terima, segera
-            ganti di sini dengan kata sandi pribadi kamu.
+          <p className="text-sm text-ink-muted">
+            Ganti kata sandi sementara dari serah terima di sini.
           </p>
           <PasswordForm />
         </section>

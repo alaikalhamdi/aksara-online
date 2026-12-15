@@ -18,7 +18,7 @@ export async function PetugasGatePrompt({
     return (
       <p
         role="alert"
-        className="rounded border-2 border-amber-700 bg-amber-50 p-4 text-amber-950"
+        className="rounded-lg border-2 border-warn bg-warn-bg p-4 text-warn"
       >
         Akses petugas belum dikonfigurasi. Pengurus perlu mengatur{" "}
         <code>PETUGAS_ACCESS_CODE</code> terlebih dahulu.
@@ -30,8 +30,7 @@ export async function PetugasGatePrompt({
     return (
       <>
         <p className="mb-4">
-          Khusus anggota Perpustakaan Aksara Garuda. Masukkan kode petugas dari
-          grup klub.
+          Masukkan kode petugas dari grup klub.
         </p>
         <UnlockForm returnTo={returnTo} />
       </>
@@ -43,7 +42,7 @@ export async function PetugasGatePrompt({
   if (members.length === 0) {
     return (
       <div className="space-y-4">
-        <p role="status" className="rounded border border-neutral-300 p-4">
+        <p role="status" className="card p-4">
           Belum ada daftar anggota klub yang aktif di sistem. Pengurus perlu
           menambahkan anggota terlebih dahulu.
         </p>
@@ -51,7 +50,7 @@ export async function PetugasGatePrompt({
           <input type="hidden" name="return_to" value={returnTo} />
           <button
             type="submit"
-            className="text-blue-700 underline underline-offset-2"
+            className="btn-quiet btn-sm"
           >
             Keluar
           </button>
@@ -63,14 +62,14 @@ export async function PetugasGatePrompt({
   return (
     <div className="space-y-4">
       <p>
-        Pilih nama kamu. Cukup sekali: setelah ini HP kamu akan mengingatnya.
+        Pilih nama kamu.
       </p>
       <MemberPickerForm members={members} returnTo={returnTo} />
       <form action={lockPetugasSession}>
         <input type="hidden" name="return_to" value={returnTo} />
         <button
           type="submit"
-          className="text-blue-700 underline underline-offset-2"
+          className="btn-quiet btn-sm"
         >
           Keluar
         </button>
@@ -87,11 +86,11 @@ export function PetugasBanner({
   returnTo: PetugasReturnPath;
 }) {
   return (
-    <div className="mb-6 rounded border border-neutral-300 p-4">
+    <div className="card mb-6 p-4">
       <p className="text-lg">
         Halo, <strong>{memberGreetingName(member)}</strong>!
       </p>
-      <p className="text-neutral-700">
+      <p className="text-ink-muted">
         {member.full_name} ·{" "}
         {member.role === "pengurus" ? "Pengurus" : "Anggota"}
       </p>
@@ -100,7 +99,7 @@ export function PetugasBanner({
           <input type="hidden" name="return_to" value={returnTo} />
           <button
             type="submit"
-            className="text-blue-700 underline underline-offset-2"
+            className="btn-quiet btn-sm"
           >
             Bukan kamu? Ganti nama
           </button>
@@ -109,7 +108,7 @@ export function PetugasBanner({
           <input type="hidden" name="return_to" value={returnTo} />
           <button
             type="submit"
-            className="text-neutral-700 underline underline-offset-2"
+            className="btn-quiet btn-sm"
           >
             Keluar
           </button>

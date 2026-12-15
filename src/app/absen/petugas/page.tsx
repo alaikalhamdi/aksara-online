@@ -20,7 +20,7 @@ export const metadata: Metadata = { title: "Absensi Petugas" };
 export default function Page() {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Absensi Petugas</h1>
+      <h1 className="page-title">Absensi Petugas</h1>
       <Suspense fallback={<p>Memuat…</p>}>
         <PetugasCheckIn />
       </Suspense>

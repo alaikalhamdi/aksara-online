@@ -28,7 +28,7 @@ export default function Page({
 }: PageProps<"/admin/penghuni">) {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Data Penghuni</h1>
+      <h1 className="page-title">Data Penghuni</h1>
       <Suspense fallback={<p>Memuat…</p>}>
         <ResidentsContent searchParams={searchParams} />
       </Suspense>
@@ -103,24 +103,24 @@ async function ResidentsContent({
       <AdminNav pengurus={pengurus} active="penghuni" />
 
       <div className="space-y-6">
-        <p className="rounded border border-neutral-300 bg-neutral-50 p-3 text-sm text-neutral-800">
+        <p className="rounded-lg border border-line-soft bg-card p-3 text-sm text-ink-muted">
           Kelola daftar penghuni asrama. Penghuni tidak pernah dihapus dari
           database agar riwayat kunjungan dan peminjaman tetap tersimpan.
           Pascahuni tidak bisa absen atau meminjam buku, kecuali memiliki{" "}
           <strong>akses tetap</strong> (misalnya mantan anggota klub).
         </p>
 
-        <p className="text-sm text-neutral-700">
+        <p className="text-sm text-ink-muted">
           <strong>{aktifCountRes.count ?? 0}</strong> penghuni aktif ·{" "}
           <strong>{pascaCountRes.count ?? 0}</strong> pascahuni (
           {keepsCountRes.count ?? 0} dengan akses tetap)
         </p>
 
-        <details className="rounded border border-neutral-300 p-4">
-          <summary className="flex min-h-11 cursor-pointer items-center font-semibold">
+        <details className="card p-4">
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-plum">
             Tambah penghuni baru
           </summary>
-          <div className="mt-3 border-t border-neutral-200 pt-3">
+          <div className="mt-3 border-t border-line-soft pt-3">
             <AddResidentForm />
           </div>
         </details>
@@ -137,7 +137,7 @@ async function ResidentsContent({
               defaultValue={cari}
               autoComplete="off"
               placeholder="Ketik sebagian nama…"
-              className="w-full rounded border border-neutral-500 px-3"
+              className="w-full rounded-lg border border-line px-3"
             />
           </div>
 
@@ -150,7 +150,7 @@ async function ResidentsContent({
                 id="status"
                 name="status"
                 defaultValue={status}
-                className="min-w-0 flex-1 rounded border border-neutral-500 bg-white px-3"
+                className="min-w-0 flex-1 rounded-lg border border-line bg-card px-3"
               >
                 <option value="aktif">Penghuni aktif</option>
                 <option value="pascahuni">Pascahuni</option>
@@ -159,7 +159,7 @@ async function ResidentsContent({
               </select>
               <button
                 type="submit"
-                className="rounded bg-blue-700 px-4 font-semibold text-white"
+                className="btn-primary"
               >
                 Tampilkan
               </button>
@@ -168,19 +168,21 @@ async function ResidentsContent({
 
           {(cari || status !== "aktif") && (
             <p className="text-sm">
-              <Link href="/admin/penghuni">Reset filter</Link>
+              <Link href="/admin/penghuni" className="btn-quiet btn-sm">
+                Reset filter
+              </Link>
             </p>
           )}
         </form>
 
         <section aria-labelledby="heading-hasil" className="space-y-3">
-          <h2 id="heading-hasil" className="text-sm text-neutral-700">
+          <h2 id="heading-hasil" className="text-sm text-ink-muted">
             Menampilkan {residents.length} penghuni
             {residents.length === 50 ? " (maks. 50 hasil, perjelas pencarian)" : ""}
           </h2>
 
           {residents.length === 0 ? (
-            <p role="status" className="rounded border border-neutral-300 p-4">
+            <p role="status" className="card p-4">
               Tidak ada penghuni yang cocok.
             </p>
           ) : (
@@ -188,10 +190,10 @@ async function ResidentsContent({
               {residents.map((r) => {
                 const isMovedOut = r.moved_out_at !== null;
                 const badgeClass = !isMovedOut
-                  ? "inline-block rounded bg-green-50 border border-green-700 px-2 py-0.5 text-xs font-semibold text-green-900"
+                  ? "inline-block rounded-lg bg-ok-bg border border-ok-line px-2 py-0.5 text-xs font-semibold text-ok"
                   : r.keeps_access
-                    ? "inline-block rounded bg-amber-50 border border-amber-700 px-2 py-0.5 text-xs font-semibold text-amber-950"
-                    : "inline-block rounded bg-neutral-200 px-2 py-0.5 text-xs font-semibold text-neutral-900";
+                    ? "inline-block rounded-lg bg-warn-bg border border-warn px-2 py-0.5 text-xs font-semibold text-warn"
+                    : "inline-block rounded-lg bg-line-soft px-2 py-0.5 text-xs font-semibold text-ink";
 
                 const badgeText = !isMovedOut
                   ? "Aktif"
@@ -202,24 +204,24 @@ async function ResidentsContent({
                 return (
                   <li
                     key={r.id}
-                    className="rounded border border-neutral-300 p-4"
+                    className="card p-4"
                   >
                     <div className="mb-1 flex flex-wrap items-center gap-2">
                       <span className={badgeClass}>{badgeText}</span>
                     </div>
 
                     <p className="font-semibold">{r.full_name}</p>
-                    <p className="text-sm text-neutral-700">
+                    <p className="text-sm text-ink-muted">
                       {r.kampus} · Angkatan {r.angkatan}
                       {r.nickname ? ` · Panggilan: ${r.nickname}` : ""}
                     </p>
 
                     <div className="mt-3 space-y-2">
-                      <details className="rounded border border-neutral-300 p-2">
-                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+                      <details className="card p-2">
+                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-plum">
                           Edit data
                         </summary>
-                        <div className="mt-2 border-t border-neutral-200 pt-2">
+                        <div className="mt-2 border-t border-line-soft pt-2">
                           <EditResidentForm
                             personId={r.id}
                             fullName={r.full_name}
@@ -230,11 +232,11 @@ async function ResidentsContent({
                         </div>
                       </details>
 
-                      <details className="rounded border border-neutral-300 p-2">
-                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+                      <details className="card p-2">
+                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-plum">
                           Status tinggal
                         </summary>
-                        <div className="mt-2 border-t border-neutral-200 pt-2">
+                        <div className="mt-2 border-t border-line-soft pt-2">
                           <MovedOutForm
                             personId={r.id}
                             isMovedOut={isMovedOut}
@@ -242,11 +244,11 @@ async function ResidentsContent({
                         </div>
                       </details>
 
-                      <details className="rounded border border-neutral-300 p-2">
-                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+                      <details className="card p-2">
+                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-plum">
                           Izin akses perpustakaan
                         </summary>
-                        <div className="mt-2 border-t border-neutral-200 pt-2">
+                        <div className="mt-2 border-t border-line-soft pt-2">
                           <KeepsAccessForm
                             personId={r.id}
                             keepsAccess={r.keeps_access}

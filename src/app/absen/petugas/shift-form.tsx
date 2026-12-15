@@ -293,14 +293,14 @@ export function ShiftForm({
     return (
       <div
         role="status"
-        className="space-y-3 rounded border-2 border-green-700 bg-green-50 p-4"
+        className="space-y-3 rounded-lg border-2 border-ok-line bg-ok-bg p-4"
       >
-        <p className="text-lg font-semibold text-green-900">
+        <p className="text-lg font-semibold text-ok">
           {outcome.alreadyRecorded
             ? "Absen jaga untuk shift ini sudah tercatat."
             : "Absen jaga tercatat. Terima kasih!"}
         </p>
-        <p className="text-green-900">
+        <p className="text-ok">
           {memberGreeting}, {shiftInfo.label} ({shiftInfo.hours}) ·{" "}
           {formatWibDateLabel(outcome.shiftDate)}, pukul {outcome.submittedTime}{" "}
           WIB.
@@ -311,7 +311,7 @@ export function ShiftForm({
             setOutcome(null);
             setErrorMessage(null);
           }}
-          className="rounded border border-green-800 bg-white px-4 font-semibold text-green-900"
+          className="btn-secondary"
         >
           Kirim shift lain
         </button>
@@ -326,7 +326,7 @@ export function ShiftForm({
       <noscript>
         <p
           role="alert"
-          className="rounded border-2 border-amber-700 bg-amber-50 p-3 text-amber-950"
+          className="rounded-lg border-2 border-warn bg-warn-bg p-3 text-warn"
         >
           Halaman ini memerlukan JavaScript untuk mengompres dan mengunggah
           foto bukti jaga.
@@ -336,7 +336,7 @@ export function ShiftForm({
       {recorded.length > 0 && (
         <div
           role="status"
-          className="rounded border border-neutral-300 bg-neutral-50 p-3 text-sm"
+          className="rounded-lg border border-line-soft bg-card p-3 text-sm"
         >
           <p className="font-semibold">
             Absen shift kamu yang sudah tercatat ({todayLabel}):
@@ -363,7 +363,7 @@ export function ShiftForm({
             return (
               <label
                 key={num}
-                className="flex min-h-11 cursor-pointer items-center gap-3 rounded border border-neutral-300 px-3 py-2 has-checked:border-blue-700 has-checked:bg-blue-50"
+                className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-line-soft px-3 py-2 has-checked:border-plum has-checked:bg-plum-tint"
               >
                 <input
                   type="radio"
@@ -375,13 +375,13 @@ export function ShiftForm({
                     setSelectedShift(num);
                     setErrorMessage(null);
                   }}
-                  className="size-5 shrink-0 accent-blue-700"
+                  className="size-5 shrink-0 accent-plum"
                 />
                 <span className="flex-1">
                   <span className="font-semibold">{shift.label}</span>{" "}
-                  <span className="text-neutral-700">({shift.hours})</span>
+                  <span className="text-ink-muted">({shift.hours})</span>
                   {alreadyDone && (
-                    <span className="ml-2 inline-block text-sm font-semibold text-green-800">
+                    <span className="ml-2 inline-block text-sm font-semibold text-ok">
                       (Sudah absen)
                     </span>
                   )}
@@ -389,9 +389,9 @@ export function ShiftForm({
               </label>
             );
           })}
-          <p className="pt-1 text-sm text-neutral-700">
+          <p className="pt-1 text-sm text-ink-muted">
             Tanggal shift:{" "}
-            <strong className="font-semibold text-neutral-900">
+            <strong className="font-semibold text-ink">
               {formatWibDateLabel(shiftDates[selectedShift])}
             </strong>
             {selectedShift === 3 &&
@@ -412,7 +412,7 @@ export function ShiftForm({
               <label htmlFor={inputId} className="block font-semibold">
                 {section.label}
               </label>
-              <p id={hintId} className="text-sm text-neutral-700">
+              <p id={hintId} className="text-sm text-ink-muted">
                 {section.hint} Foto dikompres otomatis di HP ({items.length}/
                 {MAX_PHOTOS_PER_KIND}).
               </p>
@@ -425,11 +425,11 @@ export function ShiftForm({
                 disabled={busy || atLimit}
                 aria-describedby={hintId}
                 onChange={(e) => handleFileChange(section.kind, e)}
-                className="block w-full rounded border border-neutral-400 px-3 py-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-neutral-200 file:px-3 file:py-1.5 file:font-semibold file:text-neutral-900 disabled:opacity-60"
+                className="block w-full rounded-lg border border-line px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-line-soft file:px-3 file:py-1.5 file:font-semibold file:text-ink disabled:opacity-60"
               />
 
               {isCompressingThis && (
-                <p role="status" className="text-sm text-neutral-700">
+                <p role="status" className="text-sm text-ink-muted">
                   Mengompres foto…
                 </p>
               )}
@@ -439,7 +439,7 @@ export function ShiftForm({
                   {items.map((item, idx) => (
                     <li
                       key={item.id}
-                      className="flex items-center gap-3 rounded border border-neutral-300 p-2"
+                      className="flex items-center gap-3 rounded-lg border border-line-soft p-2"
                     >
                       <Image
                         src={item.previewUrl}
@@ -447,13 +447,13 @@ export function ShiftForm({
                         width={64}
                         height={64}
                         unoptimized
-                        className="size-16 shrink-0 rounded border border-neutral-300 object-cover"
+                        className="size-16 shrink-0 rounded-lg border border-line-soft object-cover"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold">
                           {item.originalName || `Foto ${idx + 1}`}
                         </p>
-                        <p className="text-sm text-neutral-700">
+                        <p className="text-sm text-ink-muted">
                           {Math.max(1, Math.round(item.sizeBytes / 1024))} KB
                         </p>
                       </div>
@@ -463,7 +463,7 @@ export function ShiftForm({
                         onClick={() =>
                           handleRemovePhoto(section.kind, item.id)
                         }
-                        className="rounded border border-neutral-400 px-3 text-sm font-semibold text-neutral-800 disabled:opacity-60"
+                        className="btn-quiet btn-sm"
                       >
                         Hapus
                       </button>
@@ -478,7 +478,7 @@ export function ShiftForm({
         {progressText && (
           <p
             role="status"
-            className="rounded border border-blue-700 bg-blue-50 p-3 text-blue-950"
+            className="rounded-lg border border-plum bg-plum-tint p-3 text-ink"
           >
             {progressText}
           </p>
@@ -487,7 +487,7 @@ export function ShiftForm({
         {errorMessage && (
           <p
             role="alert"
-            className="rounded border-2 border-red-700 bg-red-50 p-3 text-red-900"
+            className="rounded-lg border-2 border-err-line bg-err-bg p-3 text-err"
           >
             {errorMessage}
           </p>
@@ -496,7 +496,7 @@ export function ShiftForm({
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded bg-blue-700 px-4 font-semibold text-white disabled:opacity-60"
+          className="w-full btn-primary"
         >
           {submitting ? "Mengirim…" : "Kirim absen jaga"}
         </button>

@@ -27,7 +27,7 @@ export function PasswordForm() {
       {state.status === "ok" && (
         <p
           role="status"
-          className="rounded border-2 border-green-700 bg-green-50 p-3 font-semibold text-green-900"
+          className="rounded-lg border-2 border-ok-line bg-ok-bg p-3 font-semibold text-ok"
         >
           {state.message}
         </p>
@@ -48,7 +48,7 @@ export function PasswordForm() {
             required
             autoComplete="current-password"
             aria-describedby={errorDescribedBy}
-            className="w-full rounded border border-neutral-500 px-3"
+            className="w-full rounded-lg border border-line px-3"
           />
         </div>
 
@@ -69,9 +69,9 @@ export function PasswordForm() {
                 ? "new-password-hint password-error"
                 : "new-password-hint"
             }
-            className="w-full rounded border border-neutral-500 px-3"
+            className="w-full rounded-lg border border-line px-3"
           />
-          <p id="new-password-hint" className="mt-1 text-sm text-neutral-700">
+          <p id="new-password-hint" className="mt-1 text-sm text-ink-muted">
             Minimal 8 karakter.
           </p>
         </div>
@@ -92,7 +92,7 @@ export function PasswordForm() {
             maxLength={128}
             autoComplete="new-password"
             aria-describedby={errorDescribedBy}
-            className="w-full rounded border border-neutral-500 px-3"
+            className="w-full rounded-lg border border-line px-3"
           />
         </div>
 
@@ -100,7 +100,7 @@ export function PasswordForm() {
           <p
             id="password-error"
             role="alert"
-            className="rounded border-2 border-red-700 bg-red-50 p-3 text-red-900"
+            className="rounded-lg border-2 border-err-line bg-err-bg p-3 text-err"
           >
             {state.message}
           </p>
@@ -109,7 +109,7 @@ export function PasswordForm() {
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded bg-blue-700 px-4 font-semibold text-white disabled:opacity-60"
+          className="w-full btn-primary"
         >
           {pending ? "Menyimpan…" : "Simpan kata sandi baru"}
         </button>

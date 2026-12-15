@@ -19,7 +19,7 @@ export const metadata: Metadata = { title: "Absensi Pengunjung" };
 export default function Page({ searchParams }: PageProps<"/absen">) {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Absensi Pengunjung</h1>
+      <h1 className="page-title">Absensi Pengunjung</h1>
       <Suspense fallback={<p>Memuat…</p>}>
         <CheckIn searchParams={searchParams} />
       </Suspense>
@@ -47,15 +47,15 @@ function shortName(fullName: string): string {
 function ReturningVisitor({ person }: { person: Person }) {
   return (
     <>
-      <div className="mb-6 rounded border border-neutral-300 p-4">
+      <div className="card mb-6 p-4">
         <p className="text-lg">
           Halo, <strong>{shortName(person.full_name)}</strong>!
         </p>
-        <p className="text-neutral-700">
+        <p className="text-ink-muted">
           {person.full_name} · {describePerson(person)}
         </p>
         <form action={forgetPerson} className="mt-2">
-          <button type="submit" className="text-blue-700 underline underline-offset-2">
+          <button type="submit" className="btn-quiet btn-sm">
             Bukan kamu? Ganti nama
           </button>
         </form>
@@ -72,11 +72,11 @@ async function FindName({ query, pickFailed }: { query: string; pickFailed: bool
   return (
     <>
       <p className="mb-4">
-        Cari dan pilih nama kamu. Cukup sekali: setelah ini HP kamu akan mengingatnya.
+        Cari dan pilih nama kamu.
       </p>
 
       {pickFailed && (
-        <p role="alert" className="mb-4 rounded border-2 border-red-700 bg-red-50 p-3 text-red-900">
+        <p role="alert" className="mb-4 rounded-lg border-2 border-err-line bg-err-bg p-3 text-err">
           Nama tidak bisa dipilih. Cari lagi, atau hubungi petugas.
         </p>
       )}
@@ -98,14 +98,14 @@ async function FindName({ query, pickFailed }: { query: string; pickFailed: bool
             autoCapitalize="words"
             enterKeyHint="search"
             aria-describedby="q-hint"
-            className="min-w-0 flex-1 rounded border border-neutral-500 px-3"
+            className="min-w-0 flex-1 rounded-lg border border-line px-3"
           />
-          <button type="submit" className="rounded bg-blue-700 px-4 font-semibold text-white">
+          <button type="submit" className="btn-primary">
             Cari
           </button>
         </div>
-        <p id="q-hint" className="mt-1 text-sm text-neutral-700">
-          Minimal {MIN_QUERY_LENGTH} huruf, boleh sebagian nama.
+        <p id="q-hint" className="mt-1 text-sm text-ink-muted">
+          Minimal {MIN_QUERY_LENGTH} huruf.
         </p>
       </form>
 
@@ -130,16 +130,16 @@ async function FindName({ query, pickFailed }: { query: string; pickFailed: bool
                   <input type="hidden" name="person_id" value={r.id} />
                   <button
                     type="submit"
-                    className="w-full rounded border border-neutral-400 px-3 py-2 text-left hover:border-blue-700 hover:bg-blue-50"
+                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-left transition-colors hover:border-plum hover:bg-plum-tint"
                   >
                     <span className="block font-semibold">{r.full_name}</span>
-                    <span className="block text-sm text-neutral-700">{describePerson(r)}</span>
+                    <span className="block text-sm text-ink-muted">{describePerson(r)}</span>
                   </button>
                 </form>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-neutral-700">Tidak ada di daftar? Perjelas nama kamu lalu cari lagi.</p>
+          <p className="mt-3 text-sm text-ink-muted">Tidak ada di daftar? Perjelas nama kamu lalu cari lagi.</p>
         </section>
       )}
     </>

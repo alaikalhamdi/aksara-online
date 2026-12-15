@@ -147,7 +147,7 @@ export async function changeOwnPassword(
   ) {
     return {
       status: "error",
-      message: `Kata sandi baru harus ${MIN_PASSWORD_LENGTH}–${MAX_PASSWORD_LENGTH} karakter.`,
+      message: `Kata sandi baru harus ${MIN_PASSWORD_LENGTH} sampai ${MAX_PASSWORD_LENGTH} karakter.`,
     };
   }
   if (newPassword !== confirmPassword) {

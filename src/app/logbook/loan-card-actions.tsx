@@ -33,17 +33,17 @@ export function LoanCardActions({
     <div className="mt-3 space-y-2">
       <div className="flex flex-wrap items-start gap-2">
         <details className="max-w-full">
-          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center rounded border border-blue-700 bg-blue-700 px-3 text-sm font-semibold text-white select-none">
+          <summary className="btn-primary btn-sm list-none select-none">
             Kembalikan
           </summary>
-          <div className="mt-2 space-y-2 rounded border border-neutral-300 bg-neutral-50 p-3 text-sm">
+          <div className="mt-2 space-y-2 rounded-lg border border-line-soft bg-card p-3 text-sm">
             <p>Tandai buku ini sudah dikembalikan hari ini?</p>
             <form action={returnAction}>
               <input type="hidden" name="loan_id" value={loanId} />
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded bg-blue-700 px-3 text-sm font-semibold text-white disabled:opacity-60"
+                className="btn-primary btn-sm"
               >
                 {returnPending ? "Menyimpan…" : "Ya, sudah kembali"}
               </button>
@@ -53,10 +53,10 @@ export function LoanCardActions({
 
         {!alreadyExtended && (
           <details className="max-w-full">
-            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center rounded border border-neutral-400 bg-white px-3 text-sm font-semibold text-neutral-900 select-none">
+            <summary className="btn-secondary btn-sm list-none select-none">
               Perpanjang (+7 hari)
             </summary>
-            <div className="mt-2 space-y-2 rounded border border-neutral-300 bg-neutral-50 p-3 text-sm">
+            <div className="mt-2 space-y-2 rounded-lg border border-line-soft bg-card p-3 text-sm">
               <p>
                 Perpanjang jatuh tempo sampai{" "}
                 <strong className="font-semibold">{nextDueLabel}</strong>?
@@ -66,7 +66,7 @@ export function LoanCardActions({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="rounded border border-neutral-500 bg-white px-3 text-sm font-semibold text-neutral-900 disabled:opacity-60"
+                  className="btn-quiet btn-sm"
                 >
                   {extendPending ? "Menyimpan…" : "Ya, perpanjang"}
                 </button>
@@ -79,7 +79,7 @@ export function LoanCardActions({
       {errorMessage && (
         <p
           role="alert"
-          className="rounded border-2 border-red-700 bg-red-50 p-2 text-sm text-red-900"
+          className="rounded-lg border-2 border-err-line bg-err-bg p-2 text-sm text-err"
         >
           {errorMessage}
         </p>

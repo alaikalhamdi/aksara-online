@@ -28,7 +28,7 @@ export function LoginForm() {
           onChange={(e) => setEmail(e.target.value)}
           required
           autoComplete="email"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -43,7 +43,7 @@ export function LoginForm() {
           required
           autoComplete="current-password"
           aria-describedby={state.status === "error" ? "login-error" : undefined}
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -51,7 +51,7 @@ export function LoginForm() {
         <p
           id="login-error"
           role="alert"
-          className="rounded border-2 border-red-700 bg-red-50 p-3 text-red-900"
+          className="rounded-lg border-2 border-err-line bg-err-bg p-3 text-err"
         >
           {state.message}
         </p>
@@ -60,7 +60,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded bg-blue-700 px-4 font-semibold text-white disabled:opacity-60"
+        className="w-full btn-primary"
       >
         {pending ? "Memeriksa…" : "Masuk"}
       </button>

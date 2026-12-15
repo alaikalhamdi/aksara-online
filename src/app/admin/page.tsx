@@ -50,7 +50,7 @@ function formatLogSummary(item: AdminLogItem): string {
 export default function Page() {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Admin Pengurus</h1>
+      <h1 className="page-title">Admin Pengurus</h1>
       <Suspense fallback={<p>Memuat…</p>}>
         <DashboardContent />
       </Suspense>
@@ -147,33 +147,33 @@ async function DashboardContent() {
             Perlu perhatian
           </h2>
           {!hasAlerts ? (
-            <p className="rounded border border-green-700 bg-green-50 p-3 text-green-900">
-              Semua kondisi dasar aman.
+            <p className="rounded-lg border border-ok-line bg-ok-bg p-3 text-ok">
+              Tidak ada yang perlu ditindaklanjuti.
             </p>
           ) : (
             <ul className="space-y-2">
               {activePengurusCount < 2 && (
-                <li className="rounded border-2 border-amber-700 bg-amber-50 p-3 text-amber-950">
+                <li className="rounded-lg border-2 border-warn bg-warn-bg p-3 text-warn">
                   Baru ada {activePengurusCount} pengurus aktif. Tambahkan
                   minimal 1 pengurus lagi agar klub tidak terkunci.{" "}
-                  <Link href="/admin/anggota" className="font-semibold">
+                  <Link href="/admin/anggota" className="btn-secondary btn-sm mt-2 flex w-fit">
                     Kelola anggota
                   </Link>
                 </li>
               )}
               {unlinkedPengurusCount > 0 && (
-                <li className="rounded border-2 border-amber-700 bg-amber-50 p-3 text-amber-950">
+                <li className="rounded-lg border-2 border-warn bg-warn-bg p-3 text-warn">
                   Ada {unlinkedPengurusCount} pengurus yang belum memiliki akun
                   login admin.{" "}
-                  <Link href="/admin/anggota" className="font-semibold">
+                  <Link href="/admin/anggota" className="btn-secondary btn-sm mt-2 flex w-fit">
                     Aktifkan akun
                   </Link>
                 </li>
               )}
               {overdueLoansCount > 0 && (
-                <li className="rounded border-2 border-red-700 bg-red-50 p-3 text-red-900">
+                <li className="rounded-lg border-2 border-err-line bg-err-bg p-3 text-err">
                   Ada {overdueLoansCount} buku terlambat dikembalikan.{" "}
-                  <Link href="/logbook" className="font-semibold">
+                  <Link href="/logbook" className="btn-secondary btn-sm mt-2 flex w-fit">
                     Buka logbook
                   </Link>
                 </li>
@@ -187,45 +187,45 @@ async function DashboardContent() {
             <h2 id="heading-ringkasan" className="text-lg font-semibold">
               Ringkasan data
             </h2>
-            <p className="text-sm text-neutral-700">
+            <p className="text-sm text-ink-muted">
               Hari ini: {formatWibDateLabel(todayWib)}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded border border-neutral-300 p-4">
-              <p className="text-sm text-neutral-700">Kunjungan hari ini</p>
+            <div className="card p-4">
+              <p className="text-sm text-ink-muted">Kunjungan hari ini</p>
               <p className="text-2xl font-bold">{todayVisitsCount}</p>
             </div>
-            <div className="rounded border border-neutral-300 p-4">
-              <p className="text-sm text-neutral-700">Absen jaga hari ini</p>
+            <div className="card p-4">
+              <p className="text-sm text-ink-muted">Absen jaga hari ini</p>
               <p className="text-2xl font-bold">{todayShiftsCount}</p>
             </div>
-            <div className="rounded border border-neutral-300 p-4">
-              <p className="text-sm text-neutral-700">Buku sedang dipinjam</p>
+            <div className="card p-4">
+              <p className="text-sm text-ink-muted">Buku sedang dipinjam</p>
               <p className="text-2xl font-bold">{openLoansCount}</p>
               {overdueLoansCount > 0 && (
-                <p className="text-sm font-semibold text-red-800">
+                <p className="text-sm font-semibold text-err">
                   {overdueLoansCount} terlambat
                 </p>
               )}
             </div>
-            <div className="rounded border border-neutral-300 p-4">
-              <p className="text-sm text-neutral-700">Anggota klub aktif</p>
+            <div className="card p-4">
+              <p className="text-sm text-ink-muted">Anggota klub aktif</p>
               <p className="text-2xl font-bold">{activeMembersCount}</p>
-              <p className="text-sm text-neutral-700">
+              <p className="text-sm text-ink-muted">
                 {activePengurusCount} pengurus
               </p>
             </div>
-            <div className="rounded border border-neutral-300 p-4">
-              <p className="text-sm text-neutral-700">Penghuni aktif</p>
+            <div className="card p-4">
+              <p className="text-sm text-ink-muted">Penghuni aktif</p>
               <p className="text-2xl font-bold">{activeResidentsCount}</p>
-              <p className="text-sm text-neutral-700">
+              <p className="text-sm text-ink-muted">
                 {movedOutCount} pascahuni
               </p>
             </div>
-            <div className="rounded border border-neutral-300 p-4">
-              <p className="text-sm text-neutral-700">Pegawai / mentor aktif</p>
+            <div className="card p-4">
+              <p className="text-sm text-ink-muted">Pegawai / mentor aktif</p>
               <p className="text-2xl font-bold">{activeStaffCount}</p>
             </div>
           </div>
@@ -239,7 +239,7 @@ async function DashboardContent() {
             <li>
               <Link
                 href="/admin/anggota"
-                className="flex min-h-11 items-center rounded border border-neutral-300 px-3 font-semibold no-underline hover:border-blue-700"
+                className="btn-secondary justify-start"
               >
                 Kelola anggota & pengurus
               </Link>
@@ -247,7 +247,7 @@ async function DashboardContent() {
             <li>
               <Link
                 href="/admin/penghuni"
-                className="flex min-h-11 items-center rounded border border-neutral-300 px-3 font-semibold no-underline hover:border-blue-700"
+                className="btn-secondary justify-start"
               >
                 Kelola data penghuni
               </Link>
@@ -255,7 +255,7 @@ async function DashboardContent() {
             <li>
               <Link
                 href="/admin/pegawai"
-                className="flex min-h-11 items-center rounded border border-neutral-300 px-3 font-semibold no-underline hover:border-blue-700"
+                className="btn-secondary justify-start"
               >
                 Kelola pegawai & mentor
               </Link>
@@ -263,7 +263,7 @@ async function DashboardContent() {
             <li>
               <Link
                 href="/logbook"
-                className="flex min-h-11 items-center rounded border border-neutral-300 px-3 font-semibold no-underline hover:border-blue-700"
+                className="btn-secondary justify-start"
               >
                 Buka logbook peminjaman
               </Link>
@@ -271,7 +271,7 @@ async function DashboardContent() {
             <li>
               <Link
                 href="/absen/petugas"
-                className="flex min-h-11 items-center rounded border border-neutral-300 px-3 font-semibold no-underline hover:border-blue-700"
+                className="btn-secondary justify-start"
               >
                 Buka absensi petugas
               </Link>
@@ -284,7 +284,7 @@ async function DashboardContent() {
             Aktivitas admin terbaru
           </h2>
           {recentLogs.length === 0 ? (
-            <p className="rounded border border-neutral-300 p-4 text-sm text-neutral-700">
+            <p className="card p-4 text-sm text-ink-muted">
               Belum ada catatan perubahan admin.
             </p>
           ) : (
@@ -294,10 +294,10 @@ async function DashboardContent() {
                 return (
                   <li
                     key={item.id}
-                    className="rounded border border-neutral-300 p-3 text-sm"
+                    className="card p-3 text-sm"
                   >
                     <p className="font-semibold">{formatLogSummary(item)}</p>
-                    <p className="text-neutral-700">
+                    <p className="text-ink-muted">
                       Oleh {item.actorName} · {formatShortWibDate(dateStr)},{" "}
                       {formatWibTime(item.at)} WIB
                     </p>

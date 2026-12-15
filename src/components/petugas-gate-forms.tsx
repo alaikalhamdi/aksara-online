@@ -33,19 +33,16 @@ export function UnlockForm({ returnTo }: { returnTo: PetugasReturnPath }) {
           type="password"
           required
           autoComplete="off"
-          aria-describedby={state.error ? "gate-error" : "gate-hint"}
-          className="w-full rounded border border-neutral-500 px-3"
+          aria-describedby={state.error ? "gate-error" : undefined}
+          className="w-full rounded-lg border border-line px-3"
         />
-        <p id="gate-hint" className="mt-1 text-sm text-neutral-700">
-          Minta kode petugas terbaru di grup klub Aksara Garuda.
-        </p>
       </div>
 
       {state.error && (
         <p
           id="gate-error"
           role="alert"
-          className="rounded border-2 border-red-700 bg-red-50 p-3 text-red-900"
+          className="rounded-lg border-2 border-err-line bg-err-bg p-3 text-err"
         >
           {state.error}
         </p>
@@ -54,7 +51,7 @@ export function UnlockForm({ returnTo }: { returnTo: PetugasReturnPath }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded bg-blue-700 px-4 font-semibold text-white disabled:opacity-60"
+        className="w-full btn-primary"
       >
         {pending ? "Memeriksa…" : "Masuk"}
       </button>
@@ -87,10 +84,10 @@ export function MemberPickerForm({
           required
           defaultValue=""
           aria-describedby={state.error ? "member-error" : undefined}
-          className="w-full rounded border border-neutral-500 bg-white px-3"
+          className="w-full rounded-lg border border-line bg-card px-3"
         >
           <option value="" disabled>
-            — Pilih nama kamu —
+            Pilih nama kamu
           </option>
           {members.map((m) => (
             <option key={m.id} value={m.id}>
@@ -104,7 +101,7 @@ export function MemberPickerForm({
         <p
           id="member-error"
           role="alert"
-          className="rounded border-2 border-red-700 bg-red-50 p-3 text-red-900"
+          className="rounded-lg border-2 border-err-line bg-err-bg p-3 text-err"
         >
           {state.error}
         </p>
@@ -113,7 +110,7 @@ export function MemberPickerForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded bg-blue-700 px-4 font-semibold text-white disabled:opacity-60"
+        className="w-full btn-primary"
       >
         {pending ? "Menyimpan…" : "Lanjutkan"}
       </button>

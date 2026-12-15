@@ -91,7 +91,7 @@ export async function addResident(
   if (angkatan === null) {
     return {
       status: "error",
-      message: "Angkatan harus berupa 1–2 digit angka (mis. 25).",
+      message: "Angkatan harus berupa 1 atau 2 digit angka (mis. 25).",
     };
   }
   if (nickname && nickname.length > 40) {
@@ -174,7 +174,7 @@ export async function updateResident(
     };
   }
   if (angkatan === null) {
-    return { status: "error", message: "Angkatan harus berupa 1–2 digit angka." };
+    return { status: "error", message: "Angkatan harus berupa 1 atau 2 digit angka." };
   }
   if (nickname && nickname.length > 40) {
     return { status: "error", message: "Nama panggilan maksimal 40 karakter." };

@@ -17,7 +17,7 @@ function Feedback({ state }: { state: ResidentActionState }) {
     return (
       <p
         role="alert"
-        className="mt-2 rounded border-2 border-red-700 bg-red-50 p-2 text-sm text-red-900"
+        className="mt-2 rounded-lg border-2 border-err-line bg-err-bg p-2 text-sm text-err"
       >
         {state.message}
       </p>
@@ -26,7 +26,7 @@ function Feedback({ state }: { state: ResidentActionState }) {
   return (
     <p
       role="status"
-      className="mt-2 rounded border-2 border-green-700 bg-green-50 p-2 text-sm font-semibold text-green-900"
+      className="mt-2 rounded-lg border-2 border-ok-line bg-ok-bg p-2 text-sm font-semibold text-ok"
     >
       {state.message}
     </p>
@@ -62,7 +62,7 @@ function AddResidentFields({
           required
           maxLength={120}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -81,7 +81,7 @@ function AddResidentFields({
             maxLength={40}
             placeholder="ITS / UNAIR / UNESA / UPNVJT"
             autoComplete="off"
-            className="w-full rounded border border-neutral-500 px-3"
+            className="w-full rounded-lg border border-line px-3"
           />
         </div>
 
@@ -101,7 +101,7 @@ function AddResidentFields({
             maxLength={2}
             placeholder="26"
             autoComplete="off"
-            className="w-full rounded border border-neutral-500 px-3"
+            className="w-full rounded-lg border border-line px-3"
           />
         </div>
       </div>
@@ -118,7 +118,7 @@ function AddResidentFields({
           onChange={(e) => setNickname(e.target.value)}
           maxLength={40}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -127,7 +127,7 @@ function AddResidentFields({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded bg-blue-700 px-4 font-semibold text-white disabled:opacity-60"
+        className="w-full btn-primary"
       >
         {pending ? "Menyimpan…" : "Tambah penghuni"}
       </button>
@@ -217,7 +217,7 @@ export function EditResidentForm({
           required
           maxLength={120}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -235,7 +235,7 @@ export function EditResidentForm({
             required
             maxLength={40}
             autoComplete="off"
-            className="w-full rounded border border-neutral-500 px-3"
+            className="w-full rounded-lg border border-line px-3"
           />
         </div>
 
@@ -254,7 +254,7 @@ export function EditResidentForm({
             required
             maxLength={2}
             autoComplete="off"
-            className="w-full rounded border border-neutral-500 px-3"
+            className="w-full rounded-lg border border-line px-3"
           />
         </div>
       </div>
@@ -271,14 +271,14 @@ export function EditResidentForm({
           onChange={(e) => setNicknameVal(e.target.value)}
           maxLength={40}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-blue-700 px-3 text-sm font-semibold text-white disabled:opacity-60"
+        className="btn-primary btn-sm"
       >
         {pending ? "Menyimpan…" : "Simpan perubahan"}
       </button>
@@ -315,8 +315,8 @@ export function MovedOutForm({
         disabled={pending}
         className={
           nextMovedOut
-            ? "rounded border border-red-700 bg-red-700 px-3 text-sm font-semibold text-white disabled:opacity-60"
-            : "rounded border border-neutral-500 bg-white px-3 text-sm font-semibold text-neutral-900 disabled:opacity-60"
+            ? "btn-danger btn-sm"
+            : "btn-quiet btn-sm"
         }
       >
         {pending
@@ -359,7 +359,7 @@ export function KeepsAccessForm({
       <button
         type="submit"
         disabled={pending}
-        className="rounded border border-neutral-500 bg-white px-3 text-sm font-semibold text-neutral-900 disabled:opacity-60"
+        className="btn-quiet btn-sm"
       >
         {pending
           ? "Menyimpan…"

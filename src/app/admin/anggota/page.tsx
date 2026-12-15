@@ -76,7 +76,7 @@ export default function Page({
 }: PageProps<"/admin/anggota">) {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Anggota Klub</h1>
+      <h1 className="page-title">Anggota Klub</h1>
       <Suspense fallback={<p>Memuat…</p>}>
         <MembersContent searchParams={searchParams} />
       </Suspense>
@@ -156,7 +156,7 @@ async function MembersContent({
       <AdminNav pengurus={pengurus} active="anggota" />
 
       <div className="space-y-8">
-        <p className="rounded border border-neutral-300 bg-neutral-50 p-3 text-sm text-neutral-800">
+        <p className="rounded-lg border border-line-soft bg-card p-3 text-sm text-ink-muted">
           Daftar anggota Perpustakaan Aksara Garuda. Semua{" "}
           <strong>anggota</strong> bisa mengisi absen jaga dan logbook.{" "}
           <strong>Pengurus</strong> bisa mengakses halaman admin ini. Mantan
@@ -170,7 +170,7 @@ async function MembersContent({
           </h2>
 
           {activeMembers.length === 0 ? (
-            <p className="rounded border border-neutral-300 p-4">
+            <p className="card p-4">
               Belum ada anggota aktif.
             </p>
           ) : (
@@ -185,27 +185,27 @@ async function MembersContent({
                 return (
                   <li
                     key={m.id}
-                    className="rounded border border-neutral-300 p-4"
+                    className="card p-4"
                   >
                     <div className="mb-2 flex flex-wrap items-center gap-2">
                       <span
                         className={
                           isPengurus
-                            ? "inline-block rounded bg-blue-700 px-2 py-0.5 text-xs font-semibold text-white"
-                            : "inline-block rounded bg-neutral-200 px-2 py-0.5 text-xs font-semibold text-neutral-900"
+                            ? "inline-block rounded-md bg-plum px-2 py-0.5 text-xs font-semibold text-paper"
+                            : "inline-block rounded-lg bg-line-soft px-2 py-0.5 text-xs font-semibold text-ink"
                         }
                       >
                         {isPengurus ? "Pengurus" : "Anggota"}
                       </span>
                       {m.nickname && (
-                        <span className="text-sm text-neutral-700">
+                        <span className="text-sm text-ink-muted">
                           Panggilan: {m.nickname}
                         </span>
                       )}
                     </div>
 
                     <p className="font-semibold">{m.full_name}</p>
-                    <p className="text-sm text-neutral-700">
+                    <p className="text-sm text-ink-muted">
                       {m.kampus} · Angkatan {m.angkatan} · Bergabung{" "}
                       {formatShortWibDate(m.joined_on)}
                     </p>
@@ -213,11 +213,11 @@ async function MembersContent({
                     {isPengurus && (
                       <p className="mt-1 text-sm">
                         {linkedEmail ? (
-                          <span className="text-green-900">
+                          <span className="text-ok">
                             Akun admin aktif: <strong>{linkedEmail}</strong>
                           </span>
                         ) : (
-                          <span className="font-semibold text-amber-900">
+                          <span className="font-semibold text-warn">
                             Belum punya akun login admin
                           </span>
                         )}
@@ -225,11 +225,11 @@ async function MembersContent({
                     )}
 
                     <div className="mt-3 space-y-2">
-                      <details className="rounded border border-neutral-300 p-2">
-                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+                      <details className="card p-2">
+                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-plum">
                           Edit panggilan
                         </summary>
-                        <div className="mt-2 pt-2 border-t border-neutral-200">
+                        <div className="mt-2 pt-2 border-t border-line-soft">
                           <NicknameForm
                             memberId={m.id}
                             currentNickname={m.nickname}
@@ -237,13 +237,13 @@ async function MembersContent({
                         </div>
                       </details>
 
-                      <details className="rounded border border-neutral-300 p-2">
-                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+                      <details className="card p-2">
+                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-plum">
                           Ubah peran
                         </summary>
-                        <div className="mt-2 pt-2 border-t border-neutral-200">
+                        <div className="mt-2 pt-2 border-t border-line-soft">
                           {isSolePengurus ? (
-                            <p className="text-sm text-neutral-700">
+                            <p className="text-sm text-ink-muted">
                               Pengurus terakhir tidak bisa diturunkan.
                               Promosikan anggota lain terlebih dahulu.
                             </p>
@@ -257,11 +257,11 @@ async function MembersContent({
                       </details>
 
                       {isPengurus && (
-                        <details className="rounded border border-neutral-300 p-2">
-                          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+                        <details className="card p-2">
+                          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-plum">
                             Akun login admin
                           </summary>
-                          <div className="mt-2 pt-2 border-t border-neutral-200">
+                          <div className="mt-2 pt-2 border-t border-line-soft">
                             <PengurusAccountForm
                               memberId={m.id}
                               hasAccount={Boolean(m.user_id)}
@@ -270,13 +270,13 @@ async function MembersContent({
                         </details>
                       )}
 
-                      <details className="rounded border border-neutral-300 p-2">
-                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+                      <details className="card p-2">
+                        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-plum">
                           Akhiri keanggotaan
                         </summary>
-                        <div className="mt-2 pt-2 border-t border-neutral-200">
+                        <div className="mt-2 pt-2 border-t border-line-soft">
                           {isSolePengurus ? (
-                            <p className="text-sm text-neutral-700">
+                            <p className="text-sm text-ink-muted">
                               Keanggotaan pengurus terakhir tidak bisa
                               diakhiri.
                             </p>
@@ -296,7 +296,7 @@ async function MembersContent({
         <section
           id="tambah-anggota"
           aria-labelledby="heading-tambah"
-          className="space-y-4 rounded border border-neutral-300 p-4"
+          className="card space-y-4 p-4"
         >
           <h2 id="heading-tambah" className="text-lg font-semibold">
             Tambah anggota klub
@@ -304,14 +304,14 @@ async function MembersContent({
 
           {candidatePerson ? (
             <div className="space-y-4">
-              <div className="rounded border border-neutral-300 bg-neutral-50 p-3">
-                <p className="text-sm text-neutral-700">Penghuni dipilih</p>
+              <div className="rounded-lg border border-line-soft bg-card p-3">
+                <p className="text-sm text-ink-muted">Penghuni dipilih</p>
                 <p className="font-semibold">{candidatePerson.full_name}</p>
-                <p className="text-sm text-neutral-700">
+                <p className="text-sm text-ink-muted">
                   {describePerson(candidatePerson)}
                 </p>
                 <p className="mt-2 text-sm">
-                  <Link href="/admin/anggota#tambah-anggota">
+                  <Link href="/admin/anggota#tambah-anggota" className="btn-quiet btn-sm">
                     Pilih orang lain
                   </Link>
                 </p>
@@ -323,7 +323,7 @@ async function MembersContent({
               {pickInvalid && (
                 <p
                   role="alert"
-                  className="rounded border-2 border-red-700 bg-red-50 p-3 text-sm text-red-900"
+                  className="rounded-lg border-2 border-err-line bg-err-bg p-3 text-sm text-err"
                 >
                   Penghuni tidak ditemukan atau sudah menjadi anggota aktif.
                 </p>
@@ -347,16 +347,16 @@ async function MembersContent({
                     minLength={MIN_QUERY_LENGTH}
                     autoComplete="off"
                     autoCapitalize="words"
-                    className="min-w-0 flex-1 rounded border border-neutral-500 px-3"
+                    className="min-w-0 flex-1 rounded-lg border border-line px-3"
                   />
                   <button
                     type="submit"
-                    className="rounded bg-blue-700 px-4 font-semibold text-white"
+                    className="btn-primary"
                   >
                     Cari
                   </button>
                 </div>
-                <p className="mt-1 text-sm text-neutral-700">
+                <p className="mt-1 text-sm text-ink-muted">
                   Minimal {MIN_QUERY_LENGTH} huruf. Hanya menampilkan penghuni
                   yang belum menjadi anggota aktif.
                 </p>
@@ -380,12 +380,12 @@ async function MembersContent({
                     <li key={r.id}>
                       <Link
                         href={`/admin/anggota?tambah=${r.id}#tambah-anggota`}
-                        className="block rounded border border-neutral-400 px-3 py-2 text-inherit no-underline hover:border-blue-700 hover:bg-blue-50"
+                        className="block rounded-lg border border-line bg-card px-3 py-2 transition-colors hover:border-plum hover:bg-plum-tint"
                       >
                         <span className="block font-semibold">
                           {r.full_name}
                         </span>
-                        <span className="block text-sm text-neutral-700">
+                        <span className="block text-sm text-ink-muted">
                           {describePerson(r)}
                         </span>
                       </Link>
@@ -398,18 +398,18 @@ async function MembersContent({
         </section>
 
         {formerMembers.length > 0 && (
-          <details className="rounded border border-neutral-300 p-4">
-            <summary className="flex min-h-11 cursor-pointer items-center text-lg font-semibold">
+          <details className="card p-4">
+            <summary className="flex min-h-11 cursor-pointer items-center text-lg font-semibold text-plum">
               Mantan anggota ({formerMembers.length})
             </summary>
             <ul className="mt-4 space-y-3">
               {formerMembers.map((m) => (
                 <li
                   key={m.id}
-                  className="rounded border border-neutral-300 p-3 text-sm"
+                  className="card p-3 text-sm"
                 >
                   <p className="font-semibold">{m.full_name}</p>
-                  <p className="text-neutral-700">
+                  <p className="text-ink-muted">
                     {m.kampus} · Angkatan {m.angkatan} · Selesai{" "}
                     {m.ended_on ? formatShortWibDate(m.ended_on) : "-"}
                   </p>

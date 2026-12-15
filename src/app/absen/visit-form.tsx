@@ -13,11 +13,11 @@ export function VisitForm({ firstName }: { firstName: string }) {
 
   if (state.status === "ok") {
     return (
-      <div role="status" className="rounded border-2 border-green-700 bg-green-50 p-4">
-        <p className="text-lg font-semibold text-green-900">
+      <div role="status" className="rounded-lg border-2 border-ok-line bg-ok-bg p-4">
+        <p className="text-lg font-semibold text-ok">
           {state.alreadyRecorded ? "Absensi kamu sudah tercatat." : "Absensi tercatat. Terima kasih!"}
         </p>
-        <p className="text-green-900">
+        <p className="text-ok">
           {firstName}, jam datang {state.time} WIB. Selamat berkunjung.
         </p>
       </div>
@@ -31,7 +31,7 @@ export function VisitForm({ firstName }: { firstName: string }) {
         {PURPOSES.map((p) => (
           <label
             key={p.code}
-            className="flex min-h-11 cursor-pointer items-center gap-3 rounded border border-neutral-300 px-3 py-2 has-checked:border-blue-700 has-checked:bg-blue-50"
+            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-line-soft px-3 py-2 has-checked:border-plum has-checked:bg-plum-tint"
           >
             <input
               type="checkbox"
@@ -39,7 +39,7 @@ export function VisitForm({ firstName }: { firstName: string }) {
               value={p.code}
               id={`p-${p.code}`}
               defaultChecked={kept?.purposes?.includes(p.code)}
-              className="size-5 shrink-0 accent-blue-700"
+              className="size-5 shrink-0 accent-plum"
             />
             <span>{p.label}</span>
           </label>
@@ -56,13 +56,13 @@ export function VisitForm({ firstName }: { firstName: string }) {
             maxLength={OTHER_MAX_LENGTH}
             defaultValue={kept?.other}
             autoComplete="off"
-            className="w-full rounded border border-neutral-500 px-3"
+            className="w-full rounded-lg border border-line px-3"
           />
         </div>
       </fieldset>
 
       {state.status === "error" && (
-        <p id="visit-error" role="alert" className="rounded border-2 border-red-700 bg-red-50 p-3 text-red-900">
+        <p id="visit-error" role="alert" className="rounded-lg border-2 border-err-line bg-err-bg p-3 text-err">
           {state.message}
         </p>
       )}
@@ -70,7 +70,7 @@ export function VisitForm({ firstName }: { firstName: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded bg-blue-700 px-4 font-semibold text-white disabled:opacity-60"
+        className="w-full btn-primary"
       >
         {pending ? "Menyimpan…" : "Kirim absensi"}
       </button>

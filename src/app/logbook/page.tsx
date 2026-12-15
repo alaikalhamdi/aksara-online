@@ -43,7 +43,7 @@ function parseTab(raw: unknown): LogbookTab {
 export default function Page({ searchParams }: PageProps<"/logbook">) {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Logbook Peminjaman</h1>
+      <h1 className="page-title">Logbook Peminjaman</h1>
       <Suspense fallback={<p>Memuat…</p>}>
         <LogbookContent searchParams={searchParams} />
       </Suspense>
@@ -92,8 +92,8 @@ async function LogbookContent({
               aria-current={active ? "page" : undefined}
               className={
                 active
-                  ? "inline-flex min-h-11 items-center rounded border border-blue-700 bg-blue-700 px-3 text-sm font-semibold text-white no-underline"
-                  : "inline-flex min-h-11 items-center rounded border border-neutral-300 bg-white px-3 text-sm font-semibold text-neutral-900 no-underline hover:border-blue-700"
+                  ? "btn-primary btn-sm"
+                  : "btn-secondary btn-sm"
               }
             >
               {t.label}
@@ -142,18 +142,20 @@ function FilterForm({
           defaultValue={query}
           autoComplete="off"
           placeholder="Nama peminjam, judul, atau no. panggil"
-          className="min-w-0 flex-1 rounded border border-neutral-500 px-3"
+          className="min-w-0 flex-1 rounded-lg border border-line px-3"
         />
         <button
           type="submit"
-          className="rounded bg-blue-700 px-4 font-semibold text-white"
+          className="btn-primary"
         >
           Cari
         </button>
       </div>
       {query && (
         <p className="mt-2 text-sm">
-          <Link href={resetHref}>Reset pencarian</Link>
+          <Link href={resetHref} className="btn-quiet btn-sm">
+            Reset pencarian
+          </Link>
         </p>
       )}
     </form>
@@ -171,12 +173,12 @@ function OpenLoansTab({
 }) {
   if (openLoans.length === 0) {
     return (
-      <div className="space-y-3 rounded border border-neutral-300 p-4">
+      <div className="card space-y-3 p-4">
         <p>Belum ada buku yang sedang dipinjam.</p>
         <p>
           <Link
             href="/logbook?tab=catat"
-            className="inline-flex min-h-11 items-center font-semibold"
+            className="btn-primary"
           >
             Catat peminjaman pertama
           </Link>
@@ -196,12 +198,12 @@ function OpenLoansTab({
         Daftar buku sedang dipinjam
       </h2>
 
-      <p className="mb-4 text-sm text-neutral-700">
+      <p className="mb-4 text-sm text-ink-muted">
         {openLoans.length} buku sedang dipinjam
         {overdueCount > 0 && (
           <>
             {" · "}
-            <strong className="font-semibold text-red-800">
+            <strong className="font-semibold text-err">
               {overdueCount} terlambat
             </strong>
           </>
@@ -211,7 +213,7 @@ function OpenLoansTab({
       <FilterForm tab="dipinjam" query={query} resetHref="/logbook" />
 
       {filtered.length === 0 ? (
-        <p role="status" className="rounded border border-neutral-300 p-4">
+        <p role="status" className="card p-4">
           Tidak ada peminjaman yang cocok dengan &ldquo;{query}&rdquo;.
         </p>
       ) : (
@@ -229,23 +231,23 @@ function OpenLoansTab({
                 key={loan.id}
                 className={
                   isOverdue
-                    ? "rounded border-2 border-red-700 bg-red-50/40 p-4"
-                    : "rounded border border-neutral-300 p-4"
+                    ? "rounded-lg border-2 border-err-line bg-err-bg/40 p-4"
+                    : "card p-4"
                 }
               >
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <span
                     className={
                       isOverdue
-                        ? "inline-block rounded bg-red-700 px-2 py-0.5 text-xs font-semibold text-white"
-                        : "inline-block rounded bg-neutral-200 px-2 py-0.5 text-xs font-semibold text-neutral-900"
+                        ? "inline-block rounded-lg bg-err-line px-2 py-0.5 text-xs font-semibold text-paper"
+                        : "inline-block rounded-lg bg-line-soft px-2 py-0.5 text-xs font-semibold text-ink"
                     }
                   >
                     {isOverdue
-                      ? `TERLAMBAT · ${status.daysOverdue} hari`
+                      ? `Terlambat · ${status.daysOverdue} hari`
                       : status.label}
                   </span>
-                  <span className="text-sm text-neutral-700">
+                  <span className="text-sm text-ink-muted">
                     {loan.call_number}
                     {category ? ` · ${category}` : ""}
                   </span>
@@ -254,27 +256,27 @@ function OpenLoansTab({
                 <p className="text-lg font-semibold">{loan.title}</p>
                 <p className="mt-1">
                   {loan.borrower.full_name}{" "}
-                  <span className="text-sm text-neutral-700">
+                  <span className="text-sm text-ink-muted">
                     ({describePerson(loan.borrower)})
                   </span>
                 </p>
 
-                <p className="mt-1 text-sm text-neutral-700">
+                <p className="mt-1 text-sm text-ink-muted">
                   Pinjam {formatShortWibDate(loan.borrowed_on)} · Jatuh tempo{" "}
                   <strong
                     className={
-                      isOverdue ? "font-semibold text-red-900" : "font-semibold"
+                      isOverdue ? "font-semibold text-err" : "font-semibold"
                     }
                   >
                     {formatShortWibDate(loan.due_on)}
                   </strong>
                   {loan.extended_at && " (diperpanjang)"}
                 </p>
-                <p className="text-sm text-neutral-700">
+                <p className="text-sm text-ink-muted">
                   Petugas: {loan.lent_by_name}
                 </p>
                 {loan.note && (
-                  <p className="mt-1 text-sm text-neutral-700">
+                  <p className="mt-1 text-sm text-ink-muted">
                     Catatan: {loan.note}
                   </p>
                 )}
@@ -319,16 +321,16 @@ async function RecordLoanTab({
           Catat peminjaman buku
         </h2>
 
-        <div className="rounded border border-neutral-300 p-4">
-          <p className="text-sm text-neutral-700">Peminjam</p>
+        <div className="card p-4">
+          <p className="text-sm text-ink-muted">Peminjam</p>
           <p className="text-lg font-semibold">{borrower.full_name}</p>
-          <p className="text-neutral-700">{describePerson(borrower)}</p>
+          <p className="text-ink-muted">{describePerson(borrower)}</p>
           {summary.openCount > 0 && (
             <p
               className={
                 summary.overdueCount > 0
-                  ? "mt-2 text-sm font-semibold text-red-800"
-                  : "mt-2 text-sm text-neutral-700"
+                  ? "mt-2 text-sm font-semibold text-err"
+                  : "mt-2 text-sm text-ink-muted"
               }
             >
               Saat ini meminjam {summary.openCount} buku
@@ -341,7 +343,7 @@ async function RecordLoanTab({
           <p className="mt-2">
             <Link
               href="/logbook?tab=catat"
-              className="inline-flex min-h-11 items-center"
+              className="btn-quiet btn-sm"
             >
               Ganti peminjam
             </Link>
@@ -369,7 +371,7 @@ async function RecordLoanTab({
       {pickInvalid && (
         <p
           role="alert"
-          className="mb-4 rounded border-2 border-red-700 bg-red-50 p-3 text-red-900"
+          className="mb-4 rounded-lg border-2 border-err-line bg-err-bg p-3 text-err"
         >
           Peminjam tidak ditemukan atau tidak lagi memiliki akses. Cari lagi.
         </p>
@@ -392,18 +394,17 @@ async function RecordLoanTab({
             autoCapitalize="words"
             enterKeyHint="search"
             aria-describedby="cari-hint"
-            className="min-w-0 flex-1 rounded border border-neutral-500 px-3"
+            className="min-w-0 flex-1 rounded-lg border border-line px-3"
           />
           <button
             type="submit"
-            className="rounded bg-blue-700 px-4 font-semibold text-white"
+            className="btn-primary"
           >
             Cari
           </button>
         </div>
-        <p id="cari-hint" className="mt-1 text-sm text-neutral-700">
-          Minimal {MIN_QUERY_LENGTH} huruf. Bisa mencari penghuni atau
-          pegawai/mentor.
+        <p id="cari-hint" className="mt-1 text-sm text-ink-muted">
+          Minimal {MIN_QUERY_LENGTH} huruf.
         </p>
       </form>
 
@@ -427,17 +428,17 @@ async function RecordLoanTab({
               <li key={r.id}>
                 <Link
                   href={`/logbook?tab=catat&peminjam=${r.id}`}
-                  className="block rounded border border-neutral-400 px-3 py-2 text-inherit no-underline hover:border-blue-700 hover:bg-blue-50"
+                  className="block rounded-lg border border-line bg-card px-3 py-2 transition-colors hover:border-plum hover:bg-plum-tint"
                 >
                   <span className="block font-semibold">{r.full_name}</span>
-                  <span className="block text-sm text-neutral-700">
+                  <span className="block text-sm text-ink-muted">
                     {describePerson(r)}
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-neutral-700">
+          <p className="mt-3 text-sm text-ink-muted">
             Tidak ada di daftar? Perjelas nama lalu cari lagi.
           </p>
         </section>
@@ -458,7 +459,7 @@ async function HistoryTab({
 
   if (returnedLoans.length === 0) {
     return (
-      <p className="rounded border border-neutral-300 p-4">
+      <p className="card p-4">
         Belum ada riwayat pengembalian.
       </p>
     );
@@ -477,7 +478,7 @@ async function HistoryTab({
       />
 
       {filtered.length === 0 ? (
-        <p role="status" className="rounded border border-neutral-300 p-4">
+        <p role="status" className="card p-4">
           Tidak ada riwayat yang cocok dengan &ldquo;{query}&rdquo;.
         </p>
       ) : (
@@ -490,21 +491,21 @@ async function HistoryTab({
             return (
               <li
                 key={loan.id}
-                className="rounded border border-neutral-300 p-4"
+                className="card p-4"
               >
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <span
                     className={
                       lateReturn
-                        ? "inline-block rounded border border-red-700 bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-900"
-                        : "inline-block rounded border border-green-700 bg-green-50 px-2 py-0.5 text-xs font-semibold text-green-900"
+                        ? "inline-block rounded-lg border border-err-line bg-err-bg px-2 py-0.5 text-xs font-semibold text-err"
+                        : "inline-block rounded-lg border border-ok-line bg-ok-bg px-2 py-0.5 text-xs font-semibold text-ok"
                     }
                   >
                     {lateReturn
                       ? `Dikembalikan telat · ${status.daysOverdue} hari`
                       : status.label}
                   </span>
-                  <span className="text-sm text-neutral-700">
+                  <span className="text-sm text-ink-muted">
                     {loan.call_number}
                     {category ? ` · ${category}` : ""}
                   </span>
@@ -513,28 +514,28 @@ async function HistoryTab({
                 <p className="font-semibold">{loan.title}</p>
                 <p className="mt-1">
                   {loan.borrower.full_name}{" "}
-                  <span className="text-sm text-neutral-700">
+                  <span className="text-sm text-ink-muted">
                     ({describePerson(loan.borrower)})
                   </span>
                 </p>
 
-                <p className="mt-1 text-sm text-neutral-700">
+                <p className="mt-1 text-sm text-ink-muted">
                   Pinjam {formatShortWibDate(loan.borrowed_on)} · Jatuh tempo{" "}
                   {formatShortWibDate(loan.due_on)} · Kembali{" "}
-                  <strong className="font-semibold text-neutral-900">
+                  <strong className="font-semibold text-ink">
                     {loan.returned_on
                       ? formatShortWibDate(loan.returned_on)
                       : "-"}
                   </strong>
                 </p>
-                <p className="text-sm text-neutral-700">
+                <p className="text-sm text-ink-muted">
                   Dipinjamkan: {loan.lent_by_name}
                   {loan.received_by_name
                     ? ` · Diterima: ${loan.received_by_name}`
                     : ""}
                 </p>
                 {loan.note && (
-                  <p className="mt-1 text-sm text-neutral-700">
+                  <p className="mt-1 text-sm text-ink-muted">
                     Catatan: {loan.note}
                   </p>
                 )}

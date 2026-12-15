@@ -21,7 +21,7 @@ function ActionFeedback({ state }: { state: MemberActionState }) {
     return (
       <p
         role="alert"
-        className="mt-2 rounded border-2 border-red-700 bg-red-50 p-2 text-sm text-red-900"
+        className="mt-2 rounded-lg border-2 border-err-line bg-err-bg p-2 text-sm text-err"
       >
         {state.message}
       </p>
@@ -31,7 +31,7 @@ function ActionFeedback({ state }: { state: MemberActionState }) {
   return (
     <div
       role="status"
-      className="mt-2 space-y-1 rounded border-2 border-green-700 bg-green-50 p-3 text-sm text-green-900"
+      className="mt-2 space-y-1 rounded-lg border-2 border-ok-line bg-ok-bg p-3 text-sm text-ok"
     >
       <p className="font-semibold">{state.message}</p>
       {state.email && (
@@ -43,7 +43,7 @@ function ActionFeedback({ state }: { state: MemberActionState }) {
         <>
           <p>
             Kata sandi sementara:{" "}
-            <code className="rounded bg-white px-1.5 py-0.5 font-mono font-semibold">
+            <code className="rounded-lg bg-card px-1.5 py-0.5 font-mono font-semibold">
               {state.tempPassword}
             </code>
           </p>
@@ -78,7 +78,7 @@ export function AddMemberForm({ personId }: { personId: string }) {
           name="role"
           value={role}
           onChange={(e) => setRole(e.target.value)}
-          className="w-full rounded border border-neutral-500 bg-white px-3"
+          className="w-full rounded-lg border border-line bg-card px-3"
         >
           <option value="anggota">Anggota</option>
           <option value="pengurus">Pengurus</option>
@@ -97,14 +97,14 @@ export function AddMemberForm({ personId }: { personId: string }) {
           onChange={(e) => setNickname(e.target.value)}
           maxLength={40}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
       {state.status === "error" && (
         <p
           role="alert"
-          className="rounded border-2 border-red-700 bg-red-50 p-3 text-red-900"
+          className="rounded-lg border-2 border-err-line bg-err-bg p-3 text-err"
         >
           {state.message}
         </p>
@@ -113,7 +113,7 @@ export function AddMemberForm({ personId }: { personId: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded bg-blue-700 px-4 font-semibold text-white disabled:opacity-60"
+        className="w-full btn-primary"
       >
         {pending ? "Menyimpan…" : "Tambahkan ke anggota klub"}
       </button>
@@ -158,12 +158,12 @@ export function NicknameForm({
           onChange={(e) => setNickname(e.target.value)}
           autoComplete="off"
           placeholder="Kosongkan untuk menghapus"
-          className="min-w-0 flex-1 rounded border border-neutral-500 px-3"
+          className="min-w-0 flex-1 rounded-lg border border-line px-3"
         />
         <button
           type="submit"
           disabled={pending}
-          className="rounded bg-blue-700 px-3 text-sm font-semibold text-white disabled:opacity-60"
+          className="btn-primary btn-sm"
         >
           {pending ? "Menyimpan…" : "Simpan"}
         </button>
@@ -198,7 +198,7 @@ export function RoleToggleForm({
       <button
         type="submit"
         disabled={pending}
-        className="rounded border border-neutral-500 bg-white px-3 text-sm font-semibold text-neutral-900 disabled:opacity-60"
+        className="btn-quiet btn-sm"
       >
         {pending
           ? "Menyimpan…"
@@ -246,12 +246,12 @@ export function PengurusAccountForm({
             required
             autoComplete="off"
             placeholder="nama@contoh.com"
-            className="w-full rounded border border-neutral-500 px-3"
+            className="w-full rounded-lg border border-line px-3"
           />
           <button
             type="submit"
             disabled={activatePending}
-            className="rounded bg-blue-700 px-3 text-sm font-semibold text-white disabled:opacity-60"
+            className="btn-primary btn-sm"
           >
             {activatePending
               ? "Membuat akun…"
@@ -273,7 +273,7 @@ export function PengurusAccountForm({
           <button
             type="submit"
             disabled={resetPending}
-            className="rounded border border-neutral-500 bg-white px-3 text-sm font-semibold text-neutral-900 disabled:opacity-60"
+            className="btn-quiet btn-sm"
           >
             {resetPending ? "Membuat…" : "Reset kata sandi sementara"}
           </button>
@@ -300,7 +300,7 @@ export function EndMembershipForm({ memberId }: { memberId: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded border border-red-700 bg-red-700 px-3 text-sm font-semibold text-white disabled:opacity-60"
+        className="btn-danger btn-sm"
       >
         {pending ? "Memproses…" : "Ya, akhiri keanggotaan"}
       </button>
@@ -321,7 +321,7 @@ export function ReactivateMemberForm({ memberId }: { memberId: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded border border-neutral-500 bg-white px-3 text-sm font-semibold text-neutral-900 disabled:opacity-60"
+        className="btn-quiet btn-sm"
       >
         {pending ? "Memproses…" : "Aktifkan kembali"}
       </button>

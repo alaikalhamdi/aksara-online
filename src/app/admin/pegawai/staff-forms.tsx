@@ -16,7 +16,7 @@ function Feedback({ state }: { state: StaffActionState }) {
     return (
       <p
         role="alert"
-        className="mt-2 rounded border-2 border-red-700 bg-red-50 p-2 text-sm text-red-900"
+        className="mt-2 rounded-lg border-2 border-err-line bg-err-bg p-2 text-sm text-err"
       >
         {state.message}
       </p>
@@ -25,7 +25,7 @@ function Feedback({ state }: { state: StaffActionState }) {
   return (
     <p
       role="status"
-      className="mt-2 rounded border-2 border-green-700 bg-green-50 p-2 text-sm font-semibold text-green-900"
+      className="mt-2 rounded-lg border-2 border-ok-line bg-ok-bg p-2 text-sm font-semibold text-ok"
     >
       {state.message}
     </p>
@@ -63,7 +63,7 @@ function AddStaffFields({
           required
           maxLength={120}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -83,7 +83,7 @@ function AddStaffFields({
           maxLength={60}
           placeholder="Mis. Pengasuh / Mentor / Staf"
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -102,7 +102,7 @@ function AddStaffFields({
           onChange={(e) => setNickname(e.target.value)}
           maxLength={40}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -111,7 +111,7 @@ function AddStaffFields({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded bg-blue-700 px-4 font-semibold text-white disabled:opacity-60"
+        className="w-full btn-primary"
       >
         {pending ? "Menyimpan…" : "Tambah pegawai / mentor"}
       </button>
@@ -191,7 +191,7 @@ export function EditStaffForm({
           required
           maxLength={120}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -210,7 +210,7 @@ export function EditStaffForm({
           onChange={(e) => setJabatanVal(e.target.value)}
           maxLength={60}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
@@ -229,14 +229,14 @@ export function EditStaffForm({
           onChange={(e) => setNicknameVal(e.target.value)}
           maxLength={40}
           autoComplete="off"
-          className="w-full rounded border border-neutral-500 px-3"
+          className="w-full rounded-lg border border-line px-3"
         />
       </div>
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-blue-700 px-3 text-sm font-semibold text-white disabled:opacity-60"
+        className="btn-primary btn-sm"
       >
         {pending ? "Menyimpan…" : "Simpan perubahan"}
       </button>
@@ -273,8 +273,8 @@ export function StaffStatusForm({
         disabled={pending}
         className={
           nextActive
-            ? "rounded border border-neutral-500 bg-white px-3 text-sm font-semibold text-neutral-900 disabled:opacity-60"
-            : "rounded border border-red-700 bg-red-700 px-3 text-sm font-semibold text-white disabled:opacity-60"
+            ? "btn-quiet btn-sm"
+            : "btn-danger btn-sm"
         }
       >
         {pending ? "Menyimpan…" : nextActive ? "Aktifkan kembali" : "Nonaktifkan"}

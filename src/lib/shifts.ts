@@ -1,7 +1,7 @@
 export const SHIFTS = {
-  1: { number: 1 as const, label: "Shift I", hours: "09.00 – 13.00 WIB" },
-  2: { number: 2 as const, label: "Shift II", hours: "13.00 – 17.00 WIB" },
-  3: { number: 3 as const, label: "Shift III", hours: "17.00 – 21.00 WIB" },
+  1: { number: 1 as const, label: "Shift I", hours: "09.00 sampai 13.00 WIB" },
+  2: { number: 2 as const, label: "Shift II", hours: "13.00 sampai 17.00 WIB" },
+  3: { number: 3 as const, label: "Shift III", hours: "17.00 sampai 21.00 WIB" },
 } as const;
 
 export type ShiftNumber = keyof typeof SHIFTS;
@@ -14,12 +14,12 @@ export const PHOTO_KINDS = [
   {
     kind: "kondisi" as const,
     label: "Foto kondisi perpustakaan",
-    hint: "Kondisi ruangan perpustakaan di akhir shift (1–3 foto).",
+    hint: "Kondisi ruangan perpustakaan di akhir shift (1 sampai 3 foto).",
   },
   {
     kind: "audit" as const,
     label: "Foto bukti audit buku",
-    hint: "Bukti kegiatan audit buku selama shift (1–3 foto).",
+    hint: "Bukti kegiatan audit buku selama shift (1 sampai 3 foto).",
   },
 ] as const;
 

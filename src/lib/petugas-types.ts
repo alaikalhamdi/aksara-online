@@ -13,7 +13,7 @@ export const ALLOWED_PETUGAS_PATHS: readonly PetugasReturnPath[] = [
   "/logbook",
 ];
 
-/** Label shown in the member dropdown: "Panggilan — Nama Lengkap" when distinct. */
+/** Label shown in the member dropdown: "Panggilan (Nama Lengkap)" when distinct. */
 export function formatMemberLabel(
   member: Pick<ActiveMember, "full_name" | "nickname">,
 ): string {
@@ -23,7 +23,7 @@ export function formatMemberLabel(
     nickname.localeCompare(member.full_name.trim(), "id", { sensitivity: "accent" }) !== 0 &&
     nickname.toLowerCase() !== member.full_name.trim().toLowerCase()
   ) {
-    return `${nickname} — ${member.full_name}`;
+    return `${nickname} (${member.full_name})`;
   }
   return member.full_name;
 }

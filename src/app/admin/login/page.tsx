@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Masuk Admin Pengurus" };
 export default function Page() {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Masuk Admin Pengurus</h1>
+      <h1 className="page-title">Masuk Admin Pengurus</h1>
       <Suspense fallback={<p>Memuat…</p>}>
         <LoginGate />
       </Suspense>
@@ -24,9 +24,6 @@ async function LoginGate() {
 
   return (
     <>
-      <p className="mb-4">
-        Halaman ini khusus untuk pengurus aktif Perpustakaan Aksara Garuda.
-      </p>
       <LoginForm />
     </>
   );

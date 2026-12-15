@@ -4,9 +4,11 @@ import Link from "next/link";
 export function ComingSoon({ title }: { title: string }) {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">{title}</h1>
+      <h1 className="page-title">{title}</h1>
       <p className="mb-6">Halaman ini sedang disiapkan.</p>
-      <Link href="/">Kembali ke beranda</Link>
+      <Link href="/" className="btn-secondary">
+        Kembali ke beranda
+      </Link>
     </>
   );
 }
