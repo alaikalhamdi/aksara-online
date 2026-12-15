@@ -61,10 +61,11 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 
 ## Phase 5: Logbook peminjaman (`/logbook`)
 
-- [ ] Loans table + migration (fields from the current logbook format)
-- [ ] Record a loan, record a return
-- [ ] List of open loans, overdue loans highlighted
-- [ ] Decide whether a book catalogue table is needed or free-text titles are enough
+- [x] Loans table + migration (`loans`, Dewey class generated from call number)
+- [x] Record a loan, extend (+7 days once), and record a return (`/logbook` using the shared `Kode Petugas` gate; supports both `penghuni` and `pegawai`)
+- [x] List of open loans with overdue loans highlighted, plus search filter and recent returned history
+- [x] Decide whether a book catalogue table is needed or free-text titles are enough (decided 2026-12-14: free-text titles + Dewey call numbers)
+- [ ] Optional borrowing limits / overdue blocks once confirmed by the club
 
 ## Phase 6: Berita (`/berita`)
 
