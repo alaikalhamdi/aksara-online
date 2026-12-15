@@ -54,8 +54,9 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 
 ## Phase 4: Absensi petugas (`/absen/petugas`)
 
-- [ ] Shift attendance table + migration (fields from the current form)
-- [ ] Form, same approach as Phase 2, for signed-in club members
+- [x] Shift attendance tables + migration (`shift_schedule`, `shift_checkins`, `shift_photos`, private `shift-photos` bucket)
+- [x] Form at `/absen/petugas` using the shared `Kode Petugas` gate (`src/lib/petugas.ts`), compressed photo uploads via signed URLs, and 1–3 photos each for `kondisi` + `audit`
+- [x] Set `PETUGAS_ACCESS_CODE` locally, populate `club_members` (23 members), and verify `/absen/petugas` end to end against Supabase (2026-12-15; still add `PETUGAS_ACCESS_CODE` to Vercel env vars before deploying)
 - [ ] Who is on duty / shift history in `/admin`
 
 ## Phase 5: Logbook peminjaman (`/logbook`)
@@ -81,6 +82,7 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 
 ## Decisions
 
+- **2026-12-15: Split petugas access (`anggota` vs `pengurus`).** Club members (`anggota`) unlock `/absen/petugas` and `/logbook` with a shared club passcode (`PETUGAS_ACCESS_CODE`) and pick their name from the active `club_members` dropdown, stored in an HMAC-signed `httpOnly` cookie (`ag_petugas` via `src/lib/petugas.ts`). Real Supabase Auth (Google or email) is reserved for `pengurus` in `/admin` (Phase 3), and can later replace the cookie inside `getPetugasSession()` if wanted.
 - **2026-12-14: Repo public, owned by the same account as Vercel.** The original owner account cannot run GitHub Actions (billing lock), and Vercel's Hobby plan only connects repos of its own account, so the repo moved to `alaikalyuan/aksara-online` and deploys through Vercel's GitHub integration. The full history was checked for keys and personal data before making it public. Long-term: move both to a club-owned account.
 
 - **2026-12-14: Residents identify by name.** On the first visit a resident searches their name (min. 3 letters, max. 6 results showing name, kampus, angkatan) and taps it; an httpOnly cookie remembers the resident on that phone for ~1 semester. Later visits: tick purpose, submit. Anyone could still pick another person's name, as before; the QR is inside the library and petugas can see the day's visitors.
@@ -100,7 +102,7 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 
 The full checklist for the club and the pengasuh, in Bahasa Indonesia, is in [to-confirm.md](to-confirm.md).
 
-1. **Club member sign-in (club is discussing):** sign-in method (recommended: Google) and how an account is linked to a member: an invite link sent by a pengurus (recommended: no typing, no wrong-account problems) or an email entered in advance by a pengurus. Schema impact is limited to `club_members`.
+1. **Pengurus sign-in for `/admin` (and optional future upgrade for `anggota`):** sign-in method (recommended: Google) and how an account is linked to a member: an invite link sent by a pengurus (recommended: no typing, no wrong-account problems) or an email entered in advance by a pengurus. Schema impact is limited to `club_members`. For now, `/absen/petugas` and `/logbook` use the shared `Kode Petugas` gate (`PETUGAS_ACCESS_CODE`).
 2. **Is Berita readable without being a resident?** Public is simpler and cacheable.
 3. **Data retention:** how long attendance and lending records are kept, when moved-out residents' data is removed, and how long shift photos are kept.
 4. **Borrowing limit:** maximum books out per person; can someone with an overdue book borrow more? (Club to confirm.)

@@ -31,6 +31,7 @@ npm run roster -- "path/to/roster.csv" --apply
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    - `SUPABASE_SECRET_KEY` (server only, never share or commit)
+   - Also set `PETUGAS_ACCESS_CODE` in `.env.local` (server only) to the shared club passcode used to unlock `/absen/petugas` and `/logbook`.
 3. Install the Supabase CLI (`npx supabase --help` works without a global install), then link the project:
    ```bash
    npx supabase login
@@ -55,7 +56,7 @@ The repo and the Vercel project must belong to the same person (or, later, the s
 **One-time setup** (already done for the current project):
 
 1. Create the Vercel project from the repo (vercel.com/new), or connect an existing project: Project → Settings → Git → Connect Git Repository.
-2. Add the three variables above for Production and Preview (Project → Settings → Environment Variables). Mark `SUPABASE_SECRET_KEY` as sensitive.
+2. Add the variables above (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, and `PETUGAS_ACCESS_CODE`) for Production and Preview (Project → Settings → Environment Variables). Mark `SUPABASE_SECRET_KEY` and `PETUGAS_ACCESS_CODE` as sensitive.
 3. The region comes from `vercel.json`; no setting needed.
 
 **Manual deploy from a computer** (fallback): `npx vercel deploy --prod`. This uploads the folder *as it is*, including uncommitted changes, so commit first.

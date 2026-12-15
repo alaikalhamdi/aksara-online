@@ -44,7 +44,10 @@ Residents never sign in: they pick their name, and a cookie remembers them. Anon
 
 ### Club member sign-in
 
-Club members sign in with Supabase Auth; the signed-in account is stored as `club_members.user_id`. Not decided yet (club is discussing): the sign-in method (Google or other) and how an account gets linked to a member, either an invite link a pengurus sends, or an email the pengurus enters in advance. Either needs only a small extra migration on `club_members`. The very first pengurus is set up once by hand, after which pengurus add everyone else in `/admin`.
+Access is split between `anggota` (shift check-ins and lending) and `pengurus` (`/admin`):
+
+- **`anggota` (`/absen/petugas`, `/logbook`):** Enter the shared `PETUGAS_ACCESS_CODE` once, then pick their name from the active `club_members` list. Both the gate and the chosen `club_members.id` are stored in an HMAC-signed `httpOnly` cookie (`ag_petugas`, ~1 semester), checked through `src/lib/petugas.ts`. Rotating `PETUGAS_ACCESS_CODE` invalidates all existing cookies.
+- **`pengurus` (`/admin`):** Sign in with Supabase Auth, linked via `club_members.user_id`. Not decided yet (club is discussing): the sign-in method (Google or other) and how an account gets linked to a member (invite link vs pre-entered email). Either needs only a small extra migration on `club_members`. The very first pengurus is set up once by hand, after which pengurus add everyone else in `/admin`. Keeping member resolution behind `getPetugasSession()` in `src/lib/petugas.ts` lets us switch `anggota` to Supabase Auth later without changing the form pages.
 
 ### Photo uploads
 

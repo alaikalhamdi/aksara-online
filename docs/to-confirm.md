@@ -6,9 +6,10 @@ Terakhir diperbarui: 14 Desember 2026.
 
 ## Untuk anggota / pengurus Aksara Garuda
 
-### Login anggota (menghambat: absen jaga, logbook, halaman admin)
+### Login pengurus & anggota (menghambat: halaman admin `/admin`; sementara absen jaga & logbook pakai Kode Petugas)
 
-- [ ] **Cara login anggota.** Usulan: "Masuk dengan Google" (tidak perlu mengingat password). Alternatif: link login lewat email, atau email + password.
+- [x] **Akses sementara petugas (`/absen/petugas`, `/logbook`):** Sementara menggunakan **Kode Petugas** bersama + pilih nama dari daftar anggota aktif (disimpan di cookie HP).
+- [ ] **Cara login pengurus untuk `/admin` (dan opsi peningkatan login anggota nanti).** Usulan: "Masuk dengan Google" (tidak perlu mengingat password). Alternatif: link login lewat email, atau email + password.
 - [ ] **Cara menghubungkan akun ke anggota.** Usulan: **link undangan**. Pengurus menekan "Buat link undangan", mengirimnya lewat WhatsApp, anggota membuka link dan login. Alternatif: pengurus mengetik email Google setiap anggota terlebih dahulu (risiko salah ketik / anggota login dengan akun Google lain).
 - [ ] **Siapa pengurus pertama** yang akan didaftarkan secara manual. Setelah itu, pengurus menambahkan anggota lain sendiri lewat website.
 
