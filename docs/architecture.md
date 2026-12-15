@@ -47,7 +47,7 @@ Residents never sign in: they pick their name, and a cookie remembers them. Anon
 Access is split between `anggota` (shift check-ins and lending) and `pengurus` (`/admin`):
 
 - **`anggota` (`/absen/petugas`, `/logbook`):** Enter the shared `PETUGAS_ACCESS_CODE` once, then pick their name from the active `club_members` list. Both the gate and the chosen `club_members.id` are stored in an HMAC-signed `httpOnly` cookie (`ag_petugas`, ~1 semester), checked through `src/lib/petugas.ts`. Rotating `PETUGAS_ACCESS_CODE` invalidates all existing cookies.
-- **`pengurus` (`/admin`):** Sign in with Supabase Auth, linked via `club_members.user_id`. Not decided yet (club is discussing): the sign-in method (Google or other) and how an account gets linked to a member (invite link vs pre-entered email). Either needs only a small extra migration on `club_members`. The very first pengurus is set up once by hand, after which pengurus add everyone else in `/admin`. Keeping member resolution behind `getPetugasSession()` in `src/lib/petugas.ts` lets us switch `anggota` to Supabase Auth later without changing the form pages.
+- **`pengurus` (`/admin`):** Sign in with Supabase Auth (Email + Password), linked via `club_members.user_id`. The very first pengurus is bootstrapped once via `npm run pengurus -- "<email>"`, after which pengurus add members and activate/reset new pengurus login accounts directly in `/admin/anggota` using one-time temporary passwords (and change their own password in `/admin/akun`). Google OAuth can still be layered on later if desired. Keeping member resolution behind `getPetugasSession()` in `src/lib/petugas.ts` lets us switch `anggota` to Supabase Auth later without changing the form pages.
 
 ### Photo uploads
 
@@ -55,7 +55,7 @@ Server Actions accept at most 1 MB and Vercel functions about 4.5 MB, so shift p
 
 ### Sessions and Proxy
 
-There is no `src/proxy.ts` yet. Once Supabase Auth is used for club members, add a Proxy that refreshes the session cookie on each request (Supabase's SSR pattern), limited by `matcher` to the routes that need auth so QR form pages stay fast.
+`src/proxy.ts` refreshes the Supabase Auth session cookie on each `/admin/*` request using the `@supabase/ssr` cookie pattern, limited by `matcher: ["/admin/:path*"]` so QR form pages (`/absen`, `/absen/petugas`, `/logbook`) stay fast and never touch Supabase Auth.
 
 ## Database
 

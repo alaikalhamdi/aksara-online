@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { publicEnv } from "@/lib/env";
 
@@ -9,6 +10,8 @@ import { publicEnv } from "@/lib/env";
  * Reads cookies, so any component that calls it must render inside <Suspense>.
  */
 export async function createClient() {
+  // Prevent runtime prefetch prerendering from running before auth-js reads Date.now().
+  await io();
   const { supabaseUrl, supabasePublishableKey } = publicEnv();
   const cookieStore = await cookies();
 

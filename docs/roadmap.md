@@ -18,7 +18,7 @@ Each phase ends with something usable. Schema and form fields for the petugas fo
 - [x] Hosted Supabase project created (`aksara-online`, Singapore)
 - [x] Full schema written as 4 migrations: people + visits, club members + admin log, shifts + photos, loans
 - [x] Migrations reviewed and applied to the hosted project (2026-12-14); public key verified to have no access; server key granted access (migration 5)
-- [ ] Google sign-in enabled in Supabase Auth; first pengurus inserted
+- [x] Email + Password auth enabled in Supabase Auth for `pengurus` (`/admin/login`, `src/proxy.ts`), plus one-time bootstrap CLI (`npm run pengurus`) and active `club_members` seeded (23 members)
 - [x] Roster sync script (yearly sync, mid-year add, dry-run report, safety stops)
 - [x] Roster imported into the hosted project (2026-12-14, 449 residents)
 - [x] Petugas form + logbook formats; add them to [formats.md](formats.md)
@@ -40,17 +40,17 @@ Each phase ends with something usable. Schema and form fields for the petugas fo
 Goal: each new generation of Aksara Garuda can run the system from the website alone, without help from previous members and without touching code, the terminal or the Supabase dashboard. See [admin.md](admin.md) for the full proposal.
 
 - [ ] Accounts owned by the club, not a person: GitHub organization, Supabase organization and Vercel team under a club-owned Google account; at least 2 current pengurus as owners
-- [ ] `club_members` table (resident, role `anggota` / `pengurus`, period) + sign-in for club members (Supabase Auth) + `src/proxy.ts` session refresh on `/admin` only
-- [ ] `/admin` home: what needs attention (roster out of date, open loans, pengurus count)
+- [x] `club_members` table + Email/Password sign-in for `pengurus` (Supabase Auth) + `src/proxy.ts` session refresh on `/admin/:path*`
+- [x] `/admin` home: what needs attention (open/overdue loans, pengurus count, unlinked pengurus accounts), summary counts, and recent `admin_log`
 - [ ] Roster page: upload the yearly CSV in the browser → preview (new / staying / moving out / possible typos) → confirm. Same logic as `npm run roster`
-- [ ] Residents page: search, mark moved out / re-admit, toggle "keeps access"
-- [ ] People page: add / edit staff (pegawai)
-- [ ] Club members page: add from people, set role and nickname, end membership (members keep access automatically)
+- [x] Residents page (`/admin/penghuni`): search, add, edit, mark moved out / re-admit, toggle "keeps access"
+- [x] People page (`/admin/pegawai`): add / edit / deactivate staff (pegawai)
+- [x] Club members page (`/admin/anggota`): add from people, set role and nickname, activate/reset pengurus login accounts, end/reactivate membership (members keep access automatically)
 - [ ] Shift schedule page: edit the weekly grid per semester
 - [ ] Visits page: today / date range, CSV export
 - [ ] "Serah terima" (handover) page: a yearly checklist inside the app, with links to each step
-- [ ] Guard rails: cannot remove the last pengurus, cannot remove yourself if you are the last one; every admin change logged (`admin_log`)
-- [ ] Short help text on every admin page, in Bahasa Indonesia
+- [x] Guard rails: cannot remove or demote the last pengurus; every admin change logged (`admin_log`)
+- [x] Short help text on every admin page, in Bahasa Indonesia
 
 ## Phase 4: Absensi petugas (`/absen/petugas`)
 
@@ -83,6 +83,7 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 
 ## Decisions
 
+- **2026-12-15: `pengurus` sign in to `/admin` with Email + Password (Supabase Auth).** `src/proxy.ts` refreshes sessions only on `/admin/:path*`, keeping QR routes fast. During handover, existing pengurus create and link new pengurus accounts directly in `/admin/anggota` with a one-time temporary password (zero extra schema migration and no external SMTP setup; users change their password in `/admin/akun`). Google sign-in can still be layered onto the same `club_members.user_id` later if wanted.
 - **2026-12-15: Split petugas access (`anggota` vs `pengurus`).** Club members (`anggota`) unlock `/absen/petugas` and `/logbook` with a shared club passcode (`PETUGAS_ACCESS_CODE`) and pick their name from the active `club_members` dropdown, stored in an HMAC-signed `httpOnly` cookie (`ag_petugas` via `src/lib/petugas.ts`). Real Supabase Auth (Google or email) is reserved for `pengurus` in `/admin` (Phase 3), and can later replace the cookie inside `getPetugasSession()` if wanted.
 - **2026-12-14: Repo public, owned by the same account as Vercel.** The original owner account cannot run GitHub Actions (billing lock), and Vercel's Hobby plan only connects repos of its own account, so the repo moved to `alaikalyuan/aksara-online` and deploys through Vercel's GitHub integration. The full history was checked for keys and personal data before making it public. Long-term: move both to a club-owned account.
 
@@ -103,7 +104,7 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 
 The full checklist for the club and the pengasuh, in Bahasa Indonesia, is in [to-confirm.md](to-confirm.md).
 
-1. **Pengurus sign-in for `/admin` (and optional future upgrade for `anggota`):** sign-in method (recommended: Google) and how an account is linked to a member: an invite link sent by a pengurus (recommended: no typing, no wrong-account problems) or an email entered in advance by a pengurus. Schema impact is limited to `club_members`. For now, `/absen/petugas` and `/logbook` use the shared `Kode Petugas` gate (`PETUGAS_ACCESS_CODE`).
+1. **Optional future upgrade to Google sign-in:** `pengurus` now use Supabase Email + Password in `/admin` and `anggota` use `Kode Petugas` (`PETUGAS_ACCESS_CODE`) for `/absen/petugas` and `/logbook`. Google sign-in can be added later if the club prefers OAuth.
 2. **Is Berita readable without being a resident?** Public is simpler and cacheable.
 3. **Data retention:** how long attendance and lending records are kept, when moved-out residents' data is removed, and how long shift photos are kept.
 4. **Borrowing limit:** maximum books out per person; can someone with an overdue book borrow more? (Club to confirm.)

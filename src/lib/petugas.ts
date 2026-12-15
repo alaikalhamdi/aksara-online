@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { formatMemberLabel, type ActiveMember } from "@/lib/petugas-types";
@@ -154,6 +155,8 @@ export async function getActiveMemberById(
  * Kode Petugas + member cookie; later can check Supabase Auth first.
  */
 export async function getPetugasSession(): Promise<PetugasSession> {
+  // Opt callers out of runtime prefetch prerendering before reading cookies/clock.
+  await io();
   // Read cookies before checking env so Cache Components treats callers as request-time dynamic.
   const token = (await cookies()).get(PETUGAS_COOKIE)?.value;
   if (!getAccessCode()) {

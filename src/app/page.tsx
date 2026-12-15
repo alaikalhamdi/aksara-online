@@ -22,6 +22,9 @@ export default function Home() {
           </li>
         ))}
       </ul>
+      <p className="mt-8 text-sm text-neutral-700">
+        <Link href="/admin">Admin pengurus</Link>
+      </p>
     </>
   );
 }

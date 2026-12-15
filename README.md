@@ -12,6 +12,7 @@ It replaces the Google Sheets + Google Forms system inherited from earlier club 
 | `/absen` | Visitor attendance form, opened from a QR code on a phone | Residents visiting the library |
 | `/absen/petugas` | Shift attendance form, opened the same way | Aksara Garuda club members on duty |
 | `/logbook` | Book lending logbook | Club members on duty |
+| `/admin` | Administration panel (members, residents, staff) | Club officers (`pengurus`) |
 
 Status of each phase is tracked in [docs/roadmap.md](docs/roadmap.md).
 
@@ -49,6 +50,7 @@ The app builds and the placeholder pages run without `.env.local`. Anything that
 | `npm run typecheck` | Generate route types, then `tsc --noEmit` |
 | `npm run check` | lint + typecheck + build; run before every commit |
 | `npm run roster -- "<roster.csv>" [--add] [--apply]` | Sync the resident roster (dry run without `--apply`); see [docs/formats.md](docs/formats.md) |
+| `npm run pengurus -- "<email>" [--person-id=<uuid>]` | Create & link the first pengurus login account in Supabase Auth |
 
 ## Documentation
 

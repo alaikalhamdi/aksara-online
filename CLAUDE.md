@@ -14,7 +14,8 @@ Library hub for Perpustakaan Aksara Garuda (Asrama Mahasiswa Nusantara). Registe
 
 - Next.js 16.5. Read `node_modules/next/dist/docs/` before using an API you are unsure of.
 - `cacheComponents: true`. Anything that reads `cookies()`, `headers()`, `searchParams` or uncached data must sit inside `<Suspense>`, or the build fails. Static parts prerender into the shell.
-- Middleware is called **Proxy** (`src/proxy.ts`). There is none yet.
+- With `partialPrefetching: true`, `cookies()` resolves during runtime prefetch prerendering, so call `await io()` (`next/cache`) before helpers that read `Date.now()`/`new Date()` (already handled in `src/lib/supabase/server.ts` and `src/lib/petugas.ts`).
+- Middleware is called **Proxy** (`src/proxy.ts`). It refreshes the Supabase session on `/admin/:path*` only.
 - `cookies()`, `headers()`, `params` and `searchParams` are async.
 
 ## Priorities (in this order)
