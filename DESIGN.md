@@ -123,9 +123,18 @@ Every list or data view has three states with words, not icons:
 - No entrance animations, no loops, no scroll effects.
 - `prefers-reduced-motion` already turns transitions off (in `globals.css`).
 
-## Not used
+## Not used (public QR pages)
 
-No icon library, no illustrations, no images in the UI, no emoji, no badges except real statuses (Terlambat, Diperpanjang, Pindah), no stats on the home page, no web fonts.
+On public QR routes (`/`, `/absen`, `/absen/petugas`, `/logbook`, `/berita`), no icon library, no illustrations, no images in the UI, no emoji, no badges except real statuses (Terlambat, Diperpanjang, Pindah), no stats on the home page, no web fonts.
+
+## Desktop-first Admin Dashboard (`/admin`)
+
+The `/admin` area (`src/app/admin/(panel)/`) is designed for pengurus working on a laptop or desktop rather than a phone scanning a QR code, so it prioritizes **utility, density, and data visualization** while keeping the same cream-and-plum palette and system fonts:
+
+- **Route-isolated dependencies:** `recharts` (charts) and `lucide-react` (sidebar/KPI/table icons) are imported strictly inside `/admin` and `src/components/admin/` so public QR routes transfer zero extra JS.
+- **App shell:** Full-width layout (`max-w-7xl` content area) with a persistent 256px solid `plum` left sidebar (`#75212E` with `paper` active pill, collapsible drawer on narrow screens) via `src/components/admin/admin-shell.tsx`. `/admin/login` sits outside `(panel)` as a centered card.
+- **Visualizations (`/admin`):** Period switcher (`7d`, `30d`, `semester`, `all`), 4-column KPI cards with `tabular-nums`, and interactive `recharts` charts using `plum` (`#75212E`) and warm `ochre` (`#B46B1E`) on `card` surfaces (`#FFF6E5`).
+- **Tables & slide-over drawers:** `/admin/penghuni`, `/admin/pegawai`, and `/admin/anggota` use filter toolbars, sticky-header data tables (`.admin-table`), and right slide-over drawers (`src/components/admin/drawer.tsx`) for add/edit/status forms.
 
 ## How to apply it
 

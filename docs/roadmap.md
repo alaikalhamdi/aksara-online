@@ -47,7 +47,8 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 - [x] People page (`/admin/pegawai`): add / edit / deactivate staff (pegawai)
 - [x] Club members page (`/admin/anggota`): add from people, set role and nickname, activate/reset pengurus login accounts, end/reactivate membership (members keep access automatically)
 - [ ] Shift schedule page: edit the weekly grid per semester
-- [ ] Visits page: today / date range, CSV export
+- [x] Admin statistics split into pages (2026-12-16): `/admin` shows a short summary with "Lebih lanjut" buttons to `/admin/kunjungan`, `/admin/logbook`, `/admin/absensi` and `/admin/aktivitas`; ranges 1 hari / 7 hari / 30 hari / Semester / Semua via `?range=`
+- [ ] Visits page: CSV export (the today / date range view is `/admin/kunjungan`)
 - [ ] "Serah terima" (handover) page: a yearly checklist inside the app, with links to each step
 - [x] Guard rails: cannot remove or demote the last pengurus; every admin change logged (`admin_log`)
 - [x] Short help text on every admin page, in Bahasa Indonesia
@@ -57,7 +58,7 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 - [x] Shift attendance tables + migration (`shift_schedule`, `shift_checkins`, `shift_photos`, private `shift-photos` bucket)
 - [x] Form at `/absen/petugas` using the shared `Kode Petugas` gate (`src/lib/petugas.ts`), compressed photo uploads via signed URLs, and 1–3 photos each for `kondisi` + `audit`
 - [x] Set `PETUGAS_ACCESS_CODE` locally, populate `club_members` (23 members), and verify `/absen/petugas` end to end against Supabase (2026-12-15; still add `PETUGAS_ACCESS_CODE` to Vercel env vars before deploying)
-- [ ] Who is on duty / shift history in `/admin`
+- [x] Who is on duty / shift history in `/admin` (`/admin/absensi`: today's check-ins, per-member recap, recent check-ins)
 
 ## Phase 5: Logbook peminjaman (`/logbook`)
 
