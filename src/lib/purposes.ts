@@ -12,6 +12,14 @@ export type PurposeCode = (typeof PURPOSES)[number]["code"];
 
 export const PURPOSE_CODES: readonly string[] = PURPOSES.map((p) => p.code);
 
+export const PURPOSE_SHORT_LABELS: Readonly<Record<PurposeCode, string>> = {
+  membaca: "Membaca",
+  belajar: "Belajar",
+  pinjam_kembali: "Pinjam / Kembali",
+  komputer: "Komputer",
+  lainnya: "Lainnya",
+};
+
 export const OTHER_MAX_LENGTH = 200;
 
 /** Who can check in at /absen. Staff (pegawai) may only borrow books, not check in (decided 2026-12-14). */

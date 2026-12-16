@@ -9,6 +9,7 @@ import {
   type PengurusUser,
 } from "@/lib/admin-auth";
 import { writeAdminLog } from "@/lib/admin-log";
+import { MIN_QUERY_LENGTH, searchPeople, toNameKey } from "@/lib/people";
 import { getWibParts } from "@/lib/shifts";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -708,4 +709,60 @@ export async function resetPengurusPassword(
     message: "Kata sandi sementara dibuat.",
     tempPassword,
   };
+}
+
+export type ResidentCandidate = {
+  id: string;
+  full_name: string;
+  angkatan: number | null;
+  kampus: string | null;
+};
+
+export async function searchResidentCandidates(
+  rawQuery: string,
+): Promise<
+  | { status: "ok"; results: ResidentCandidate[] }
+  | { status: "error"; message: string }
+> {
+  const resolved = await resolveActor("searchResidentCandidates");
+  if ("error" in resolved) {
+    const message =
+      resolved.error.status === "error"
+        ? resolved.error.message
+        : "Sesi admin tidak valid.";
+    return { status: "error", message };
+  }
+
+  const query = rawQuery.slice(0, 100);
+  if (toNameKey(query).length < MIN_QUERY_LENGTH) {
+    return { status: "ok", results: [] };
+  }
+
+  try {
+    const admin = createAdminClient();
+    const [people, activeMembersRes] = await Promise.all([
+      searchPeople(query, ["penghuni"]),
+      admin.from("club_members").select("person_id").is("ended_on", null),
+    ]);
+    if (activeMembersRes.error) {
+      return { status: "error", message: "Gagal mencari data penghuni." };
+    }
+    const activeIds = new Set(
+      (activeMembersRes.data ?? []).map((m) => m.person_id),
+    );
+    return {
+      status: "ok",
+      results: people
+        .filter((p) => !activeIds.has(p.id))
+        .map((p) => ({
+          id: p.id,
+          full_name: p.full_name,
+          angkatan: p.angkatan,
+          kampus: p.kampus,
+        })),
+    };
+  } catch (err) {
+    console.error("searchResidentCandidates failed", err);
+    return { status: "error", message: "Gagal mencari data penghuni." };
+  }
 }
