@@ -26,7 +26,7 @@ async function StaffContent() {
 
   const { data, error } = await createAdminClient()
     .from("people")
-    .select("id, full_name, nickname, jabatan, moved_out_at")
+    .select("id, full_name, nickname, jabatan, whatsapp, moved_out_at")
     .eq("kind", "pegawai")
     .order("full_name");
 

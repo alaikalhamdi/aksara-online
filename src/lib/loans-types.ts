@@ -99,6 +99,7 @@ export type LoanRecord = {
     angkatan: number | null;
     kampus: string | null;
     jabatan: string | null;
+    whatsapp: string | null;
   };
   call_number: string;
   title: string;
@@ -111,6 +112,21 @@ export type LoanRecord = {
   lent_by_name: string;
   received_by_name: string | null;
 };
+
+export function buildLoanWhatsappUrl(params: {
+  whatsapp: string;
+  borrowerName: string;
+  bookTitle: string;
+  dueOnLabel: string;
+  daysOverdue: number;
+}): string {
+  const text =
+    params.daysOverdue > 0
+      ? `Halo ${params.borrowerName}, ini pengingat dari Perpustakaan Aksara Garuda AMN Surabaya. Buku "${params.bookTitle}" yang dipinjam telah melewati jatuh tempo (${params.dueOnLabel}, terlambat ${params.daysOverdue} hari). Mohon segera dikembalikan atau konfirmasi perpanjangan ke petugas perpustakaan. Terima kasih.`
+      : `Halo ${params.borrowerName}, ini pesan dari Perpustakaan Aksara Garuda AMN Surabaya terkait peminjaman buku "${params.bookTitle}" (jatuh tempo ${params.dueOnLabel}). Terima kasih.`;
+
+  return `https://wa.me/${params.whatsapp}?text=${encodeURIComponent(text)}`;
+}
 
 export function filterLoans(
   loans: readonly LoanRecord[],

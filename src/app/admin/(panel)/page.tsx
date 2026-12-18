@@ -6,6 +6,7 @@ import {
   BookOpenCheck,
   CalendarClock,
   Footprints,
+  MessageCircle,
   Users,
 } from "lucide-react";
 import { AdminLogList } from "@/components/admin/admin-log-list";
@@ -23,7 +24,7 @@ import {
 import { TrendChart } from "@/components/admin/charts";
 import { getDashboardData, parseDashboardRange } from "@/lib/admin-analytics";
 import { requirePengurus } from "@/lib/admin-auth";
-import { formatShortWibDate } from "@/lib/loans-types";
+import { buildLoanWhatsappUrl, formatShortWibDate } from "@/lib/loans-types";
 
 export const metadata: Metadata = { title: "Admin Pengurus" };
 
@@ -258,7 +259,26 @@ async function DashboardContent({
                       <span className="tabular-nums">{formatShortWibDate(loan.dueOn)}</span>
                     </p>
                   </div>
-                  <LoanBadge isOverdue={loan.isOverdue} daysOverdue={loan.daysOverdue} />
+                  <div className="flex shrink-0 items-center gap-2">
+                    {loan.isOverdue && loan.borrowerWhatsapp && (
+                      <a
+                        href={buildLoanWhatsappUrl({
+                          whatsapp: loan.borrowerWhatsapp,
+                          borrowerName: loan.borrowerName,
+                          bookTitle: loan.title,
+                          dueOnLabel: formatShortWibDate(loan.dueOn),
+                          daysOverdue: loan.daysOverdue,
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary admin-btn admin-btn-sm"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        WhatsApp
+                      </a>
+                    )}
+                    <LoanBadge isOverdue={loan.isOverdue} daysOverdue={loan.daysOverdue} />
+                  </div>
                 </li>
               ))}
             </ul>

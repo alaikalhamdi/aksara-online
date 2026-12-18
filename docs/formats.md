@@ -2,34 +2,48 @@
 
 Source formats from the old Google Forms / Sheets system, and how the new app maps them. **Never paste real roster rows or other personal data into this file or anywhere in the repo.**
 
-## Resident roster ("DATA PENGHUNI AMN SBY")
+## Resident roster ("DATA PENGHUNI AMN SBY" & Official Dorm Excel Exports)
 
-Google Sheet, exported as CSV. One row per resident. A new sheet is made each academic year.
+Google Sheet or official AMN Surabaya Excel workbook, exported as CSV (`,`, `;`, or tab-delimited, including Excel `sep=;` headers and multiline column headers). One row per resident.
 
-| Column | Example (made up) | Used as |
+### Accepted formats and column aliases
+
+1. **Legacy sheet (`DATA PENGHUNI AMN SBY`)**: `Nama Lengkap`, `Angkatan` (2 digits), `Kampus` (`ITS` / `UNAIR` / `UNESA` / `UPNVJT`), plus ignored `No`, `5 Dijit ID`, `No. HP`.
+2. **Official dorm Excel (`DATA MENTAH (FINAL)`, `DATA MENTAH BATCH 1/2`, `All Data reguler`, `All Data Proaktif`)**:
+   - **Name**: `Nama Lengkap` or `Nama` (`people.full_name`; ALL-CAPS names are title-cased; invisible Unicode formatting characters are stripped).
+   - **Campus**: `Kampus`, `Universitas`, `Universitas diterima di AMN pada hasil Pengumuman`, `Perguruan Tinggi`, `Asal Kampus`, or fallback `Kode Kampus` (`02`/`2` → `ITS`, `03`/`3` → `UNAIR`, `38` → `UNESA`, `63` → `UPNVJT`). Full university names (e.g. `Institut Teknologi Sepuluh Nopember`, `Universitas Airlangga`, `Universitas Negeri Surabaya`, `UPN Veteran Jawa Timur`, `Universitas Pembangunan Nasional "Veteran" Jawa Timur`) are automatically normalized to `ITS`, `UNAIR`, `UNESA`, `UPNVJT`.
+   - **Angkatan**: `Angkatan`, `Tahun Masuk`, `Thn Masuk`, or first 2 digits of `NIMP` / `NIMP AMN SBY` (`people.angkatan`; accepts 2-digit like `26` or 4-digit like `2026`). For single-cohort sheets without any angkatan column (such as `DATA MENTAH (FINAL)`), the admin specifies the cohort year in `/admin/roster` (or `--angkatan 26` in the CLI).
+   - **Status (optional)**: `Status Penghuni` / `Status`. When present and non-empty, only `AKTIF` rows are imported; non-`AKTIF` rows are skipped and reported in CSV notes. Blank status cells are treated as active.
+   - **WhatsApp (optional)**: `Nomor WhatsApp` / `Nomor Whatsapp Aktif` / `WhatsApp` (or fallback `No. HP` / `Nomor Telfon Aktif` when WhatsApp is blank/absent). Stored in `people.whatsapp` as digits-only international format (e.g. `6281234567890`) for overdue loan reminders on `/logbook` and `/admin`, and never exposed on `/absen`. Existing numbers in the database are never overwritten when an uploaded CSV has no phone/WhatsApp column.
+   - **Ignored on purpose**: `No.`, `Jenis Kelamin`, `Agama`, `Alamat Email`, `NIK`, `NISN`, `Prodi`, `Fakultas`, `Alamat`, `5 Dijit ID`, parent fields, etc.
+
+| Column / Alias | Example (made up) | Used as |
 | --- | --- | --- |
-| No | 12 | ignored |
-| Nama Lengkap | Budi Santoso | `people.full_name` (ALL-CAPS names are title-cased) |
-| Angkatan | 25 | `people.angkatan` (entry year, never changes for a person) |
-| Kampus | ITS / UNAIR / UNESA / UPNVJT | `people.kampus` |
-| 5 Dijit ID | 25112 | **ignored**: the legacy UID is dropped (decided 2026-12-14) |
-| No. HP | | **ignored on purpose** (not imported) |
+| Nama Lengkap / Nama | Budi Santoso | `people.full_name` (ALL-CAPS names are title-cased) |
+| Angkatan / Tahun Masuk / NIMP | `26` / `2026` / `260102199` | `people.angkatan` (entry year, never changes for a person) |
+| Kampus / Universitas / Kode Kampus | `Institut Teknologi Sepuluh Nopember` / `ITS` / `02` | `people.kampus` (normalized to `ITS`, `UNAIR`, `UNESA`, `UPNVJT`) |
+| Status Penghuni / Status | `AKTIF` | Optional filter: non-empty values other than `AKTIF` are skipped |
+| Nomor WhatsApp / No. HP | `6281234567890` / `0812-3456-7890` | `people.whatsapp` (optional, normalized digits for overdue loan reminders; never exposed on `/absen`) |
+| All other columns | email, NIK, IDs, address | **ignored on purpose** (never stored) |
 
 Identity is **name + angkatan + kampus**. Case, spaces and punctuation in names are ignored when matching, so "M. AULIA" and "M Aulia" are the same person.
 
 Known issue in the 2026/2027 sheet: two people are listed twice (once in ALL CAPS). The sync merges rows with the same identity and reports them.
 
-### Yearly sync
+### Sync modes (`/admin/roster` & CLI)
 
 ```bash
-npm run roster -- "path/to/roster.csv"                 # dry run: new / staying / returning / moving out
-npm run roster -- "path/to/roster.csv" --apply         # yearly: the CSV is the complete list of current residents
-npm run roster -- "path/to/roster.csv" --add --apply   # mid-year: only add people, nobody moves out
+npm run roster -- "path/to/roster.csv"                                  # dry run
+npm run roster -- "path/to/roster.csv" --apply                          # full yearly sync (all cohorts)
+npm run roster -- "path/to/roster.csv" --per-angkatan --angkatan 26 --apply  # single-cohort sync
+npm run roster -- "path/to/roster.csv" --add --apply                    # mid-year: add/re-admit only
 ```
 
-- People missing from the new roster get `moved_out_at` set (never deleted; visit history stays). Ex club members with `keeps_access` keep library access.
-- People who reappear are re-admitted.
-- The run stops (unless `--force`) when a name looks like a spelling change of someone moving out, or when more than 75% of current residents would move out.
+- **Full sync (`sync`)**: CSV is the complete list of current residents across all cohorts. Active residents missing from the CSV get `moved_out_at` set.
+- **Per-angkatan sync (`sync_angkatan`)**: CSV is the complete list for the cohort(s) present in the CSV (e.g. an official `Akt 26` Excel export). Only active residents of those cohorts missing from the CSV get `moved_out_at` set; other cohorts are untouched.
+- **Add only (`add`)**: only adds new residents or re-admits returning ones; nobody gets `moved_out_at` set.
+- Residents are never deleted, so visit and loan history stays intact. Ex club members with `keeps_access` keep library access.
+- Safety stops: interactive typo resolution when a name looks like a spelling change of someone moving out, and a confirmation check when >75% of active residents in scope would move out.
 
 ## Absensi pengunjung (visitor attendance)
 

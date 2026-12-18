@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Plus, SlidersHorizontal } from "lucide-react";
 import { Drawer } from "@/components/admin/drawer";
+import { formatWhatsappDisplay } from "@/lib/roster";
 import {
   AddResidentForm,
   EditResidentForm,
@@ -16,6 +17,7 @@ export type ResidentItem = {
   nickname: string | null;
   angkatan: number | null;
   kampus: string | null;
+  whatsapp: string | null;
   moved_out_at: string | null;
   keeps_access: boolean;
 };
@@ -68,6 +70,7 @@ export function ResidentsTable({
                   <th>Panggilan</th>
                   <th>Kampus</th>
                   <th>Angkatan</th>
+                  <th>WhatsApp</th>
                   <th>Status</th>
                   <th className="text-right">Aksi</th>
                 </tr>
@@ -96,6 +99,9 @@ export function ResidentsTable({
                       </td>
                       <td className="whitespace-nowrap tabular-nums text-ink">
                         {r.angkatan ?? "—"}
+                      </td>
+                      <td className="whitespace-nowrap tabular-nums text-ink-muted">
+                        {r.whatsapp ? formatWhatsappDisplay(r.whatsapp) : "—"}
                       </td>
                       <td className="whitespace-nowrap">
                         <span className={badgeClass}>{badgeText}</span>
@@ -153,6 +159,7 @@ export function ResidentsTable({
                 kampus={selected.kampus ?? ""}
                 angkatan={selected.angkatan ?? 0}
                 nickname={selected.nickname}
+                whatsapp={selected.whatsapp}
               />
             </section>
 

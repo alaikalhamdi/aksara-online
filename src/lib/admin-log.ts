@@ -58,23 +58,8 @@ export async function writeAdminLog(entry: {
   }
 }
 
-export async function listRecentAdminLogs(
-  limit: number = 15,
-): Promise<AdminLogItem[]> {
-  const { data, error } = await createAdminClient()
-    .from("admin_log")
-    .select(
-      "id, at, action, target_table, target_id, details, actor:club_members!actor_id(id, people(full_name, nickname))",
-    )
-    .order("at", { ascending: false })
-    .order("id", { ascending: false })
-    .limit(limit);
-
-  if (error) {
-    throw new Error(`Admin log lookup failed: ${error.message}`);
-  }
-
-  return ((data ?? []) as RawLogRow[]).map((row) => {
+function mapAdminLogRows(rows: RawLogRow[]): AdminLogItem[] {
+  return rows.map((row) => {
     const actor = unwrapOne(row.actor);
     const person = actor ? unwrapOne(actor.people) : null;
     const actorName = person ? memberGreetingName(person) : "Sistem / Skrip";
@@ -95,4 +80,43 @@ export async function listRecentAdminLogs(
       details,
     };
   });
+}
+
+export async function listRecentAdminLogs(
+  limit: number = 15,
+): Promise<AdminLogItem[]> {
+  const { data, error } = await createAdminClient()
+    .from("admin_log")
+    .select(
+      "id, at, action, target_table, target_id, details, actor:club_members!actor_id(id, people(full_name, nickname))",
+    )
+    .order("at", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    throw new Error(`Admin log lookup failed: ${error.message}`);
+  }
+
+  return mapAdminLogRows((data ?? []) as RawLogRow[]);
+}
+
+export async function listRosterSyncLogs(
+  limit: number = 10,
+): Promise<AdminLogItem[]> {
+  const { data, error } = await createAdminClient()
+    .from("admin_log")
+    .select(
+      "id, at, action, target_table, target_id, details, actor:club_members!actor_id(id, people(full_name, nickname))",
+    )
+    .eq("action", "sync_roster")
+    .order("at", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    throw new Error(`Roster sync log lookup failed: ${error.message}`);
+  }
+
+  return mapAdminLogRows((data ?? []) as RawLogRow[]);
 }

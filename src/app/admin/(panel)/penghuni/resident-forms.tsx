@@ -46,6 +46,7 @@ function AddResidentFields({
   const [kampus, setKampus] = useState("");
   const [angkatan, setAngkatan] = useState("");
   const [nickname, setNickname] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
 
   return (
     <form action={formAction} className="space-y-3">
@@ -122,6 +123,24 @@ function AddResidentFields({
         />
       </div>
 
+      <div>
+        <label htmlFor="res-add-wa" className="mb-1 block text-sm font-semibold">
+          Nomor WhatsApp (opsional)
+        </label>
+        <input
+          id="res-add-wa"
+          name="whatsapp"
+          type="tel"
+          inputMode="tel"
+          value={whatsapp}
+          onChange={(e) => setWhatsapp(e.target.value)}
+          maxLength={25}
+          placeholder="0812… atau 62812…"
+          autoComplete="off"
+          className="w-full rounded-lg border border-line px-3"
+        />
+      </div>
+
       {state.status === "error" && <Feedback state={state} />}
 
       <button
@@ -165,12 +184,14 @@ export function EditResidentForm({
   kampus,
   angkatan,
   nickname,
+  whatsapp,
 }: {
   personId: string;
   fullName: string;
   kampus: string;
   angkatan: number;
   nickname: string | null;
+  whatsapp: string | null;
 }) {
   const [state, formAction, pending] = useActionState(
     updateResident,
@@ -181,23 +202,27 @@ export function EditResidentForm({
     kampus,
     angkatan,
     nickname,
+    whatsapp,
   });
   const [fullNameVal, setFullNameVal] = useState(fullName);
   const [kampusVal, setKampusVal] = useState(kampus);
   const [angkatanVal, setAngkatanVal] = useState(String(angkatan));
   const [nicknameVal, setNicknameVal] = useState(nickname ?? "");
+  const [whatsappVal, setWhatsappVal] = useState(whatsapp ?? "");
 
   if (
     fullName !== prevProps.fullName ||
     kampus !== prevProps.kampus ||
     angkatan !== prevProps.angkatan ||
-    nickname !== prevProps.nickname
+    nickname !== prevProps.nickname ||
+    whatsapp !== prevProps.whatsapp
   ) {
-    setPrevProps({ fullName, kampus, angkatan, nickname });
+    setPrevProps({ fullName, kampus, angkatan, nickname, whatsapp });
     setFullNameVal(fullName);
     setKampusVal(kampus);
     setAngkatanVal(String(angkatan));
     setNicknameVal(nickname ?? "");
+    setWhatsappVal(whatsapp ?? "");
   }
 
   return (
@@ -270,6 +295,24 @@ export function EditResidentForm({
           value={nicknameVal}
           onChange={(e) => setNicknameVal(e.target.value)}
           maxLength={40}
+          autoComplete="off"
+          className="w-full rounded-lg border border-line px-3"
+        />
+      </div>
+
+      <div>
+        <label htmlFor={`wa-${personId}`} className="mb-1 block text-sm font-semibold">
+          Nomor WhatsApp (opsional)
+        </label>
+        <input
+          id={`wa-${personId}`}
+          name="whatsapp"
+          type="tel"
+          inputMode="tel"
+          value={whatsappVal}
+          onChange={(e) => setWhatsappVal(e.target.value)}
+          maxLength={25}
+          placeholder="0812… atau 62812…"
           autoComplete="off"
           className="w-full rounded-lg border border-line px-3"
         />

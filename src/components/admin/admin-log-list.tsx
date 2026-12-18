@@ -22,11 +22,42 @@ const ACTION_LABELS: Readonly<Record<string, string>> = {
   edit_staff: "Ubah data pegawai / mentor",
   deactivate_staff: "Nonaktifkan pegawai / mentor",
   reactivate_staff: "Aktifkan kembali pegawai / mentor",
+  sync_roster: "Sinkronisasi roster penghuni",
 };
 
 function formatLogSummary(item: AdminLogItem): string {
   const label = ACTION_LABELS[item.action] ?? item.action;
   const details = item.details;
+  if (item.action === "sync_roster") {
+    const scopedAngkatans = Array.isArray(details.scoped_angkatans)
+      ? details.scoped_angkatans.filter((v): v is number => typeof v === "number")
+      : [];
+    const modeLabel =
+      details.mode === "add"
+        ? "Tambah saja"
+        : details.mode === "sync_angkatan"
+          ? scopedAngkatans.length > 0
+            ? `Angkatan ${scopedAngkatans.join(", ")}`
+            : "Per angkatan"
+          : "Tahunan";
+    const num = (k: string) =>
+      typeof details[k] === "number" ? details[k] : 0;
+    const stats: string[] = [];
+    const added = num("added");
+    const renamed = num("renamed");
+    const returning = num("returning");
+    const leaving = num("leaving");
+    const spelling = num("spelling_updates");
+    const whatsappUpdates = num("whatsapp_updates");
+    if (added > 0) stats.push(`+${added} baru`);
+    if (renamed > 0) stats.push(`${renamed} ubah nama`);
+    if (spelling > 0) stats.push(`${spelling} ejaan`);
+    if (whatsappUpdates > 0) stats.push(`${whatsappUpdates} nomor WA`);
+    if (returning > 0) stats.push(`${returning} masuk kembali`);
+    if (leaving > 0) stats.push(`${leaving} pascahuni`);
+    if (stats.length === 0) stats.push("tanpa perubahan");
+    return `${label} (${modeLabel}) · ${stats.join(", ")}`;
+  }
   const name =
     typeof details.full_name === "string"
       ? details.full_name

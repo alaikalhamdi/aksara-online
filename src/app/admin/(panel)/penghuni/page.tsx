@@ -56,7 +56,7 @@ async function ResidentsContent({
   let listQuery = admin
     .from("people")
     .select(
-      "id, full_name, nickname, angkatan, kampus, moved_out_at, keeps_access",
+      "id, full_name, nickname, angkatan, kampus, whatsapp, moved_out_at, keeps_access",
     )
     .eq("kind", "penghuni")
     .order("full_name")

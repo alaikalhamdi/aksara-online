@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AlertTriangle, BookOpenCheck, BookPlus, Undo2 } from "lucide-react";
+import { AlertTriangle, BookOpenCheck, BookPlus, MessageCircle, Undo2 } from "lucide-react";
 import {
   AnalyticsHeader,
   EmptyRow,
@@ -15,7 +15,7 @@ import { CHART_COLORS } from "@/components/admin/chart-colors";
 import { RankBarChart, TrendChart } from "@/components/admin/charts";
 import { getLoansPageData, parseDashboardRange } from "@/lib/admin-analytics";
 import { requirePengurus } from "@/lib/admin-auth";
-import { formatShortWibDate } from "@/lib/loans-types";
+import { buildLoanWhatsappUrl, formatShortWibDate } from "@/lib/loans-types";
 
 export const metadata: Metadata = { title: "Logbook Peminjaman" };
 
@@ -159,6 +159,7 @@ async function LoansContent({
                   <th>Dipinjam</th>
                   <th>Jatuh tempo</th>
                   <th>Status</th>
+                  <th>Kontak</th>
                 </tr>
               </thead>
               <tbody>
@@ -183,6 +184,31 @@ async function LoansContent({
                     </td>
                     <td className="whitespace-nowrap">
                       <LoanBadge isOverdue={loan.isOverdue} daysOverdue={loan.daysOverdue} />
+                    </td>
+                    <td className="whitespace-nowrap">
+                      {loan.borrowerWhatsapp ? (
+                        <a
+                          href={buildLoanWhatsappUrl({
+                            whatsapp: loan.borrowerWhatsapp,
+                            borrowerName: loan.borrowerName,
+                            bookTitle: loan.title,
+                            dueOnLabel: formatShortWibDate(loan.dueOn),
+                            daysOverdue: loan.daysOverdue,
+                          })}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={
+                            loan.isOverdue
+                              ? "btn-primary admin-btn admin-btn-sm"
+                              : "btn-secondary admin-btn admin-btn-sm"
+                          }
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                          WhatsApp
+                        </a>
+                      ) : (
+                        <span className="text-xs text-ink-muted">Belum ada</span>
+                      )}
                     </td>
                   </tr>
                 ))}

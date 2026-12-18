@@ -22,11 +22,13 @@ import {
   LOAN_DAYS,
   type LoanRecord,
   addCalendarDays,
+  buildLoanWhatsappUrl,
   deriveLoanStatus,
   filterLoans,
   formatShortWibDate,
   getDeweyCategory,
 } from "@/lib/loans-types";
+import { formatWhatsappDisplay } from "@/lib/roster";
 import { LoanCardActions } from "./loan-card-actions";
 import { LoanForm } from "./loan-form";
 
@@ -280,6 +282,30 @@ function OpenLoansTab({
                     Catatan: {loan.note}
                   </p>
                 )}
+
+                {loan.borrower.whatsapp ? (
+                  <p className="mt-2">
+                    <a
+                      href={buildLoanWhatsappUrl({
+                        whatsapp: loan.borrower.whatsapp,
+                        borrowerName: loan.borrower.full_name,
+                        bookTitle: loan.title,
+                        dueOnLabel: formatShortWibDate(loan.due_on),
+                        daysOverdue: status.daysOverdue,
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={isOverdue ? "btn-secondary btn-sm" : "btn-quiet btn-sm"}
+                    >
+                      {isOverdue ? "Hubungi via WhatsApp" : "WhatsApp"} ·{" "}
+                      {formatWhatsappDisplay(loan.borrower.whatsapp)}
+                    </a>
+                  </p>
+                ) : isOverdue ? (
+                  <p className="mt-2 text-xs text-ink-muted">
+                    Nomor WhatsApp belum tercatat (lengkapi di panel admin).
+                  </p>
+                ) : null}
 
                 <LoanCardActions
                   loanId={loan.id}

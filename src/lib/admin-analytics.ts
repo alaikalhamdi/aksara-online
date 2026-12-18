@@ -240,6 +240,7 @@ type PersonRef = {
   kampus: string | null;
   angkatan: number | null;
   jabatan: string | null;
+  whatsapp?: string | null;
 };
 
 function personMeta(p: PersonRef | null): string {
@@ -293,7 +294,7 @@ function fetchLoans(): Promise<RawLoan[]> {
     admin
       .from("loans")
       .select(
-        `id, call_number, title, dewey_class, borrowed_on, due_on, returned_on, extended_at, created_at, people!inner(${PERSON_COLUMNS})`,
+        `id, call_number, title, dewey_class, borrowed_on, due_on, returned_on, extended_at, created_at, people!inner(${PERSON_COLUMNS}, whatsapp)`,
       )
       .order("due_on", { ascending: true })
       .order("id")
@@ -516,6 +517,7 @@ export type OpenLoan = {
   callNumber: string;
   borrowerName: string;
   borrowerMeta: string;
+  borrowerWhatsapp: string | null;
   borrowedOn: string;
   dueOn: string;
   extended: boolean;
@@ -571,6 +573,7 @@ function analyzeLoans(ctx: RangeContext, loans: RawLoan[]): LoanAnalytics {
         callNumber: l.call_number,
         borrowerName: person?.full_name ?? "Tidak diketahui",
         borrowerMeta: personMeta(person),
+        borrowerWhatsapp: person?.whatsapp ?? null,
         borrowedOn: l.borrowed_on,
         dueOn: l.due_on,
         extended: l.extended_at !== null,

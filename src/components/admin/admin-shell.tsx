@@ -12,6 +12,7 @@ import {
   CalendarClock,
   ClipboardCheck,
   ExternalLink,
+  FileUp,
   Footprints,
   History,
   KeyRound,
@@ -41,6 +42,7 @@ const NAV_GROUPS: readonly { title: string; items: readonly NavItem[] }[] = [
     title: "Data Master",
     items: [
       { label: "Penghuni", href: "/admin/penghuni", icon: Users },
+      { label: "Sinkron Roster", href: "/admin/roster", icon: FileUp },
       { label: "Anggota Klub", href: "/admin/anggota", icon: ShieldCheck },
       { label: "Pegawai & Mentor", href: "/admin/pegawai", icon: Briefcase },
     ],

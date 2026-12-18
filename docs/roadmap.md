@@ -42,7 +42,7 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 - [ ] Accounts owned by the club, not a person: GitHub organization, Supabase organization and Vercel team under a club-owned Google account; at least 2 current pengurus as owners
 - [x] `club_members` table + Email/Password sign-in for `pengurus` (Supabase Auth) + `src/proxy.ts` session refresh on `/admin/:path*`
 - [x] `/admin` home: what needs attention (open/overdue loans, pengurus count, unlinked pengurus accounts), summary counts, and recent `admin_log`
-- [ ] Roster page: upload the yearly CSV in the browser → preview (new / staying / moving out / possible typos) → confirm. Same logic as `npm run roster`
+- [x] Roster page (`/admin/roster`): upload the yearly CSV in the browser → preview (new / staying / moving out / interactive typo resolution) → confirm (2026-12-16). Same logic as `npm run roster`
 - [x] Residents page (`/admin/penghuni`): search, add, edit, mark moved out / re-admit, toggle "keeps access"
 - [x] People page (`/admin/pegawai`): add / edit / deactivate staff (pegawai)
 - [x] Club members page (`/admin/anggota`): add from people, set role and nickname, activate/reset pengurus login accounts, end/reactivate membership (members keep access automatically)
@@ -84,6 +84,7 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 
 ## Decisions
 
+- **2026-12-16: Optional `people.whatsapp` for overdue book reminders.** Stored as digits-only international format (e.g. `6281234567890`) via roster CSV import (`Nomor WhatsApp` / fallback `No. HP`) or manual edit in `/admin/penghuni` and `/admin/pegawai`. Used only by signed-in petugas (`/logbook`) and pengurus (`/admin`, `/admin/logbook`) to open pre-filled `https://wa.me/...` reminder links; never selected or exposed on public `/absen`.
 - **2026-12-15: Visual direction in [DESIGN.md](../DESIGN.md).** Cream page (`#FCE6C1`), plum accent (`#75212E`), system serif headings, no blue text links (every link is styled as a button), light theme only. Applied to every page.
 - **2026-12-15: `pengurus` sign in to `/admin` with Email + Password (Supabase Auth).** `src/proxy.ts` refreshes sessions only on `/admin/:path*`, keeping QR routes fast. During handover, existing pengurus create and link new pengurus accounts directly in `/admin/anggota` with a one-time temporary password (zero extra schema migration and no external SMTP setup; users change their password in `/admin/akun`). Google sign-in can still be layered onto the same `club_members.user_id` later if wanted.
 - **2026-12-15: Split petugas access (`anggota` vs `pengurus`).** Club members (`anggota`) unlock `/absen/petugas` and `/logbook` with a shared club passcode (`PETUGAS_ACCESS_CODE`) and pick their name from the active `club_members` dropdown, stored in an HMAC-signed `httpOnly` cookie (`ag_petugas` via `src/lib/petugas.ts`). Real Supabase Auth (Google or email) is reserved for `pengurus` in `/admin` (Phase 3), and can later replace the cookie inside `getPetugasSession()` if wanted.

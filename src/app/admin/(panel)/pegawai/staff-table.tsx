@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Plus, SlidersHorizontal } from "lucide-react";
 import { Drawer } from "@/components/admin/drawer";
+import { formatWhatsappDisplay } from "@/lib/roster";
 import { AddStaffForm, EditStaffForm, StaffStatusForm } from "./staff-forms";
 
 export type StaffItem = {
@@ -10,6 +11,7 @@ export type StaffItem = {
   full_name: string;
   nickname: string | null;
   jabatan: string | null;
+  whatsapp: string | null;
   moved_out_at: string | null;
 };
 
@@ -88,6 +90,7 @@ export function StaffTable({ staff }: { staff: StaffItem[] }) {
                   <th>Nama lengkap</th>
                   <th>Jabatan</th>
                   <th>Panggilan</th>
+                  <th>WhatsApp</th>
                   <th>Status</th>
                   <th className="text-right">Aksi</th>
                 </tr>
@@ -100,6 +103,9 @@ export function StaffTable({ staff }: { staff: StaffItem[] }) {
                       <td className="font-semibold text-ink">{s.full_name}</td>
                       <td className="text-ink">{s.jabatan || "Pegawai"}</td>
                       <td className="text-ink-muted">{s.nickname || "—"}</td>
+                      <td className="whitespace-nowrap tabular-nums text-ink-muted">
+                        {s.whatsapp ? formatWhatsappDisplay(s.whatsapp) : "—"}
+                      </td>
                       <td className="whitespace-nowrap">
                         <span
                           className={
@@ -159,6 +165,7 @@ export function StaffTable({ staff }: { staff: StaffItem[] }) {
                 fullName={selected.full_name}
                 jabatan={selected.jabatan}
                 nickname={selected.nickname}
+                whatsapp={selected.whatsapp}
               />
             </section>
 

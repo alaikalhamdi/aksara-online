@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentPengurus, type PengurusUser } from "@/lib/admin-auth";
 import { writeAdminLog } from "@/lib/admin-log";
+import { normalizeWhatsapp } from "@/lib/roster";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export type ResidentActionState =
@@ -75,6 +76,8 @@ export async function addResident(
   const kampus = collapseWhitespace(formData.get("kampus"));
   const angkatan = parseAngkatan(formData.get("angkatan"));
   const nickname = collapseWhitespace(formData.get("nickname")) || null;
+  const rawWhatsapp = collapseWhitespace(formData.get("whatsapp"));
+  const whatsapp = rawWhatsapp ? normalizeWhatsapp(rawWhatsapp) : null;
 
   if (!fullName || fullName.length > 120) {
     return {
@@ -97,6 +100,13 @@ export async function addResident(
   if (nickname && nickname.length > 40) {
     return { status: "error", message: "Nama panggilan maksimal 40 karakter." };
   }
+  if (rawWhatsapp && whatsapp === null) {
+    return {
+      status: "error",
+      message:
+        "Nomor WhatsApp tidak valid. Masukkan 8–15 digit angka (mis. 0812… atau 62812…).",
+    };
+  }
 
   let insertedId: string;
   try {
@@ -108,6 +118,7 @@ export async function addResident(
         kampus,
         angkatan,
         nickname,
+        whatsapp,
       })
       .select("id")
       .single();
@@ -133,7 +144,7 @@ export async function addResident(
     action: "add_resident",
     targetTable: "people",
     targetId: insertedId,
-    details: { full_name: fullName, kampus, angkatan },
+    details: { full_name: fullName, kampus, angkatan, has_whatsapp: Boolean(whatsapp) },
   });
 
   revalidateResidentRoutes();
@@ -157,6 +168,8 @@ export async function updateResident(
   const kampus = collapseWhitespace(formData.get("kampus"));
   const angkatan = parseAngkatan(formData.get("angkatan"));
   const nickname = collapseWhitespace(formData.get("nickname")) || null;
+  const rawWhatsapp = collapseWhitespace(formData.get("whatsapp"));
+  const whatsapp = rawWhatsapp ? normalizeWhatsapp(rawWhatsapp) : null;
 
   if (!UUID_RE.test(personId)) {
     return { status: "error", message: "Data penghuni tidak valid." };
@@ -178,6 +191,13 @@ export async function updateResident(
   }
   if (nickname && nickname.length > 40) {
     return { status: "error", message: "Nama panggilan maksimal 40 karakter." };
+  }
+  if (rawWhatsapp && whatsapp === null) {
+    return {
+      status: "error",
+      message:
+        "Nomor WhatsApp tidak valid. Masukkan 8–15 digit angka (mis. 0812… atau 62812…).",
+    };
   }
 
   try {
@@ -203,6 +223,7 @@ export async function updateResident(
         kampus,
         angkatan,
         nickname,
+        whatsapp,
       })
       .eq("id", personId);
 
@@ -226,7 +247,7 @@ export async function updateResident(
     action: "edit_resident",
     targetTable: "people",
     targetId: personId,
-    details: { full_name: fullName, kampus, angkatan, nickname },
+    details: { full_name: fullName, kampus, angkatan, nickname, has_whatsapp: Boolean(whatsapp) },
   });
 
   revalidateResidentRoutes();

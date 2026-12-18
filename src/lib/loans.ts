@@ -5,7 +5,7 @@ import { calendarDaysBetween, type LoanRecord } from "@/lib/loans-types";
 
 const LOAN_SELECT =
   "id, person_id, call_number, title, dewey_class, borrowed_on, due_on, extended_at, returned_on, note, " +
-  "borrower:people!person_id(id, kind, full_name, angkatan, kampus, jabatan), " +
+  "borrower:people!person_id(id, kind, full_name, angkatan, kampus, jabatan, whatsapp), " +
   "lender:club_members!lent_by(id, people(full_name, nickname)), " +
   "receiver:club_members!received_by(id, people(full_name, nickname))";
 
@@ -16,6 +16,7 @@ type RawBorrower = {
   angkatan: number | null;
   kampus: string | null;
   jabatan: string | null;
+  whatsapp: string | null;
 };
 
 type RawPersonName = {
@@ -72,6 +73,7 @@ function toLoanRecord(row: RawLoanRow): LoanRecord | null {
       angkatan: borrower.angkatan,
       kampus: borrower.kampus,
       jabatan: borrower.jabatan,
+      whatsapp: borrower.whatsapp ?? null,
     },
     call_number: row.call_number,
     title: row.title,

@@ -1,0 +1,9 @@
+.env
+.env.old
+*.bak
+volumes/db/data/
+volumes/storage/
+volumes/snippets/
+backups/
+*.dump
+*.sql.gz
