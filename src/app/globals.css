@@ -296,3 +296,40 @@
     background-color: color-mix(in srgb, var(--color-paper) 55%, transparent);
   }
 }
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .qr-poster-card {
+    max-width: 155mm;
+    margin: 0 auto;
+    padding: 12mm !important;
+    border: 2px solid var(--color-plum) !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    break-inside: avoid;
+    break-after: page;
+  }
+
+  .qr-poster-card:last-child {
+    break-after: auto;
+  }
+
+  html[data-print-qr="absen"] .qr-poster-card:not([data-qr-id="absen"]),
+  html[data-print-qr="petugas"] .qr-poster-card:not([data-qr-id="petugas"]),
+  html[data-print-qr="logbook"] .qr-poster-card:not([data-qr-id="logbook"]) {
+    display: none !important;
+  }
+
+  html[data-print-qr] .qr-poster-card {
+    break-after: auto;
+  }
+}

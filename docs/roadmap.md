@@ -32,7 +32,7 @@ Each phase ends with something usable. Schema and form fields for the petugas fo
 - [x] Success / error states announced to screen readers
 - [x] Tested end to end against the hosted project (2026-12-14), at phone width and without JS: search, pick, validation, record, 10-minute duplicate, Ganti nama, not found, moved-out resident. Ticked purposes are kept after a validation error
 - [ ] Rate limiting on name search (if abuse shows up)
-- [ ] Printable QR code pointing at the production URL
+- [x] Printable QR code pointing at the production URL (`/admin/qr`: direct static SVG + printable posters, no third-party redirect)
 - [ ] Test on a real low-end Android phone over mobile data
 
 ## Phase 3: Pengurus (club-run administration) and handover
@@ -57,7 +57,7 @@ Goal: each new generation of Aksara Garuda can run the system from the website a
 
 - [x] Shift attendance tables + migration (`shift_schedule`, `shift_checkins`, `shift_photos`, private `shift-photos` bucket)
 - [x] Form at `/absen/petugas` using the shared `Kode Petugas` gate (`src/lib/petugas.ts`), compressed photo uploads via signed URLs, and 1–3 photos each for `kondisi` + `audit`
-- [x] Set `PETUGAS_ACCESS_CODE` locally, populate `club_members` (23 members), and verify `/absen/petugas` end to end against Supabase (2026-12-15; still add `PETUGAS_ACCESS_CODE` to Vercel env vars before deploying)
+- [x] Set `PETUGAS_ACCESS_CODE` locally, populate `club_members` (23 members), and verify `/absen/petugas` end to end against Supabase (2026-12-15)
 - [x] Who is on duty / shift history in `/admin` (`/admin/absensi`: today's check-ins, per-member recap, recent check-ins)
 
 ## Phase 5: Logbook peminjaman (`/logbook`)

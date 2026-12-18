@@ -18,6 +18,7 @@ import {
   KeyRound,
   LayoutDashboard,
   Menu,
+  QrCode,
   ShieldCheck,
   Users,
   X,
@@ -82,7 +83,10 @@ const NAV_GROUPS: readonly { title: string; items: readonly NavItem[] }[] = [
   },
   {
     title: "Pengaturan",
-    items: [{ label: "Akun Saya", href: "/admin/akun", icon: KeyRound }],
+    items: [
+      { label: "Kode QR", href: "/admin/qr", icon: QrCode },
+      { label: "Akun Saya", href: "/admin/akun", icon: KeyRound },
+    ],
   },
 ];
 
@@ -185,13 +189,13 @@ export function AdminShell({
   }, [mobileOpen]);
 
   return (
-    <div className="admin-shell min-h-screen bg-paper lg:flex">
-      <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-plum-dark">
+    <div className="admin-shell min-h-screen bg-paper lg:flex print:block print:bg-white">
+      <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-plum-dark print:hidden">
         <SidebarContent pathname={pathname} footer={footer} />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 bg-plum px-4 py-3 text-paper lg:hidden">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 bg-plum px-4 py-3 text-paper lg:hidden print:hidden">
           <Link
             href="/admin"
             className="flex items-center gap-2.5 font-serif text-base font-bold text-paper focus-visible:outline-paper"
@@ -240,7 +244,7 @@ export function AdminShell({
         )}
 
         <main id="konten" className="min-w-0 flex-1">
-          <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 print:max-w-none print:p-0">
             {children}
           </div>
         </main>
